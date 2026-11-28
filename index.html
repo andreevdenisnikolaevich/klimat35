@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Климат35 — Тепловые насосы, Аэродверь и Тепловизор | Андреев Денис Николаевич</title>
+<style>
+:root {
+  --bg: #f3f6f8;
+  --white: #ffffff;
+  --blue-grey: #e5ecf1;
+  --dark: #1d2b38;
+  --spruce: #1b5e4c;
+  --spruce-hover: #144739;
+  --text: #222e3a;
+  --muted: #586978;
+  --border: #d3dee6;
+  --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+.container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+/* ШАПКА */
+header { background: var(--white); box-shadow: 0 2px 12px rgba(0,0,0,0.06); position: static; top: 0; z-index: 100; }
+.header-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+.logo-title { font-size: 28px; font-weight: 800; color: var(--dark); text-decoration: none; letter-spacing: -0.5px; }
+.logo-title span { color: var(--spruce); }
+.logo-sub { font-size: 13px; color: var(--muted); display: block; font-weight: 500; }
+.phone-box { text-align: right; }
+.phone-link { font-size: 22px; font-weight: 800; color: var(--dark); text-decoration: none; display: block; }
+.geo-label { font-size: 12px; color: var(--muted); display: block; }
+nav { background: var(--white); padding: 12px 0; border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000; }
+.nav-list { display: flex; list-style: none; gap: 26px; flex-wrap: wrap; }
+.nav-list a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 14.5px; transition: 0.2s; }
+.nav-list a:hover { color: var(--spruce); }
+
+/* КНОПКИ */
+.btn { display: inline-block; padding: 11px 22px; border-radius: 8px; font-weight: 600; font-size: 14.5px; text-decoration: none; cursor: pointer; border: none; transition: 0.2s; text-align: center; }
+.btn-primary { background: var(--spruce); color: #fff; }
+.btn-primary:hover { background: var(--spruce-hover); }
+.btn-outline { background: transparent; border: 2px solid var(--spruce); color: var(--spruce); }
+.btn-outline:hover { background: var(--spruce); color: #fff; }
+
+/* ГЛАВНЫЙ БАННЕР */
+.hero { background: linear-gradient(135deg, var(--dark) 0%, #2a3f54 100%); color: #fff; padding: 54px 0; border-bottom: 4px solid var(--spruce); }
+.hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 36px; align-items: center; }
+.badge { display: inline-block; background: var(--spruce); padding: 5px 13px; border-radius: 20px; font-size: 12.5px; font-weight: 600; margin-bottom: 14px; }
+.hero h1 { font-size: 34px; line-height: 1.2; margin-bottom: 16px; font-weight: 800; }
+.hero p { font-size: 16px; color: #d8e3ed; margin-bottom: 12px; }
+
+/* ФОРМА БЫСТРОЙ ЗАЯВКИ */
+.form-box { background: var(--white); color: var(--text); padding: 24px; border-radius: var(--radius); box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
+.form-box h3 { font-size: 18px; color: var(--dark); margin-bottom: 6px; }
+.form-box p { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+.f-group { margin-bottom: 11px; }
+.f-group label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: var(--dark); }
+.f-group input, .f-group select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 7px; font-size: 14px; }
+
+/* СЕКЦИИ */
+section { padding: 56px 0; }
+.sec-title { font-size: 28px; font-weight: 800; color: var(--dark); margin-bottom: 10px; }
+.sec-sub { font-size: 15px; color: var(--muted); margin-bottom: 30px; max-width: 780px; }
+.bg-alt { background: var(--blue-grey); }
+.bg-white { background: var(--white); }
+
+/* О СПЕЦИАЛИСТЕ */
+.about-box { background: var(--white); border-radius: var(--radius); padding: 32px; border: 1px solid var(--border); display: grid; grid-template-columns: 1.5fr 0.85fr; gap: 32px; align-items: start; box-shadow: 0 4px 16px rgba(30,45,59,0.05); }
+.about-list { list-style: none; margin-top: 14px; }
+.about-list li { margin-bottom: 10px; font-size: 14.5px; padding-left: 24px; position: relative; }
+.about-list li::before { content: "✓"; position: absolute; left: 0; color: var(--spruce); font-weight: 800; }
+.photo-placeholder { background: var(--blue-grey); border: 2px dashed #aebec9; border-radius: var(--radius); height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; color: var(--muted); font-size: 13px; }
+.photo-placeholder img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+
+/* 6 КАРТОЧЕК ПОДХОДА */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.card { background: var(--white); padding: 24px; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(30,45,59,0.04); }
+.card-num { width: 38px; height: 38px; background: var(--blue-grey); color: var(--spruce); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 12px; }
+.card h3 { font-size: 17px; margin-bottom: 8px; color: var(--dark); }
+.card p { font-size: 14px; color: var(--muted); }
+
+/* УСЛУГИ С ЦЕНАМИ */
+.service-card { background: var(--white); border-radius: var(--radius); padding: 24px; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--spruce); background: #e3f1ed; padding: 4px 9px; border-radius: 5px; margin-bottom: 10px; width: fit-content; }
+.price-list { list-style: none; margin: 12px 0 18px 0; }
+.price-list li { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 14px; gap: 10px; }
+.price-list li b { color: var(--dark); white-space: nowrap; }
+
+/* ТЕПЛОВЫЕ НАСОСЫ (ЕДИНЫЙ СТИЛЬ КАРТОЧЕК) */
+.pump-card { background: #f2f8f6; border: 2px solid var(--spruce); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.pump-img { height: 150px; background: var(--white); border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; margin-bottom: 14px; text-align: center; padding: 10px; }
+.pump-badge { background: var(--spruce); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; width: fit-content; margin-bottom: 10px; text-transform: uppercase; }
+.pump-card h3 { font-size: 17px; color: var(--dark); margin-bottom: 10px; }
+.price-block { margin: 10px 0 14px 0; }
+.old-price { font-size: 14px; color: var(--muted); text-decoration: line-through; display: block; }
+.new-price { font-size: 24px; font-weight: 800; color: var(--spruce); }
+.discount-pill { display: inline-block; background: #d96b27; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+.specs { list-style: none; font-size: 13px; color: var(--text); margin-bottom: 18px; }
+.specs li { padding: 5px 0; border-bottom: 1px dashed #c2d6cf; }
+
+/* ДОКУМЕНТЫ */
+.doc-item { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; text-align: center; }
+.doc-box { height: 130px; background: var(--blue-grey); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; margin-bottom: 10px; padding: 8px; }
+
+/* СТАТЬИ + МОДАЛЬНОЕ ОКНО */
+.article-card { background: var(--white); border-radius: var(--radius); padding: 22px; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; }
+.article-card h3 { font-size: 17px; color: var(--dark); margin-bottom: 10px; }
+.article-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(18,28,38,0.75); overflow-y: auto; padding: 30px 15px; }
+.modal-content { background: var(--white); max-width: 780px; margin: 0 auto; border-radius: var(--radius); padding: 32px; position: relative; box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+.close-modal { position: absolute; right: 20px; top: 16px; font-size: 28px; font-weight: 700; color: var(--muted); cursor: pointer; }
+.close-modal:hover { color: var(--dark); }
+.modal-img-box { height: 220px; background: var(--blue-grey); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; margin: 16px 0; }
+.modal-body p { margin-bottom: 12px; font-size: 15px; }
+.modal-body h4 { margin: 16px 0 8px 0; color: var(--dark); }
+
+/* КОНТАКТЫ */
+.contact-sec { background: var(--dark); color: #fff; }
+.contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: stretch; }
+.contact-grid > div:first-child { display: flex; flex-direction: column; justify-content: space-between; }
+.c-link { background: rgba(255,255,255,0.08); padding: 14px 18px; border-radius: 10px; color: #fff; text-decoration: none; display: flex; justify-content: space-between; align-items: center; margin-top: 12px; border: 1px solid rgba(255,255,255,0.15); transition: 0.2s; }
+.c-link:hover { background: rgba(255,255,255,0.16); }
+.msg-badges { display: flex; gap: 8px; margin-top: 6px; }
+.msg-pill { font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; }
+.tg-pill { background: #229ED9; color: #fff; }
+.max-pill { background: #5c42d6; color: #fff; }
+footer { background: #131d26; color: #8fa1b3; padding: 22px 0; font-size: 13px; text-align: center; }
+
+/* КАЛЬКУЛЯТОР НА ПЕРВОМ ЭКРАНЕ */
+    .hero-grid { display: grid !important; grid-template-columns: 1fr 1.15fr !important; gap: 32px !important; align-items: start !important; }
+    .hero-left { text-align: center; }
+    .hero-badge-big { display: block !important; width: 100%; text-align: center; font-size: 17px !important; padding: 11px 16px !important; font-weight: 800 !important; line-height: 1.3; }
+    .hero-left h1 { font-size: 27px !important; line-height: 1.22 !important; text-align: center; }
+    .hero-left p { font-size: 14.5px !important; line-height: 1.45 !important; }
+    .hero-targets { display: grid; gap: 9px; margin-top: 18px; text-align: center; }
+    .hero-target-item { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 10px 14px; }
+    .hero-target-title { font-size: 14px; font-weight: 700; color: #ffffff; margin-bottom: 2px; }
+    .hero-target-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.35; }
+    .calc-box { background: #ffffff; border-radius: 14px; padding: 24px; color: var(--dark); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22); }
+    .calc-box h3 { font-size: 18px; line-height: 1.3; margin-bottom: 14px; color: var(--dark); font-weight: 800; text-align: center; }
+    .calc-box .f-group { margin-bottom: 10px; }
+    .calc-box .f-group label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: var(--dark); }
+    .calc-box .f-group select { width: 100%; padding: 9px 11px; border: 1px solid #d5e0e7; border-radius: 8px; font-size: 13.5px; background: #f9fbfc; color: var(--dark); outline: none; cursor: pointer; }
+    .calc-box .f-group select:focus { border-color: var(--spruce); background: #fff; }
+    .calc-sec-title { font-size: 12.5px; font-weight: 700; color: var(--dark); margin: 12px 0 7px; }
+    .calc-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .calc-card { background: #f3f6f8; border: 1px solid #e1e9ef; border-radius: 8px; padding: 8px 6px; text-align: center; }
+    .calc-card-top { font-size: 10.5px; color: #526475; line-height: 1.25; margin-bottom: 3px; }
+    .calc-card-val { font-size: 14.5px; font-weight: 800; color: var(--dark); line-height: 1.2; }
+    .calc-card-bot { font-size: 10px; color: #526475; line-height: 1.2; margin-top: 3px; }
+    .calc-card.accent { background: #e8f3f0; border-color: #b8dcd2; }
+    .calc-card.accent .calc-card-val { color: var(--spruce); }
+    .rec-model { background: #e8f3f0; border: 1px solid #b8dcd2; border-radius: 8px; padding: 10px 12px; margin-top: 8px; text-align: center; }
+    .rec-model-head { font-size: 11.5px; color: var(--spruce); font-weight: 700; }
+    .rec-model-val { font-size: 14px; font-weight: 800; color: var(--dark); margin-top: 2px; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr !important; } }
+    @media (max-width: 520px) { .calc-grid-3 { grid-template-columns: 1fr; } }
+
+@media(max-width: 900px) {
+  .hero-grid, .about-box, .contact-grid, .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; }
+  .phone-box { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <a href="#main" class="logo-title">КЛИМАТ<span>35</span>.RU</a>
+        <span class="logo-sub">Андреев Денис Николаевич</span>
+      </div>
+      <div class="phone-box">
+        <a href="tel:+79964962576" class="phone-link">+7 (996) 496-25-76</a>
+        <span class="geo-label">Вологда • Череповец • Вологодская область</span>
+      </div>
+    </div>
+   
+  </div>
+</header>
+<nav>
+  <div class="container">
+    <ul class="nav-list">
+      <li><a href="#main">Главная</a></li>
+      <li><a href="#about">О специалисте</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#pumps">Тепловые насосы</a></li>
+      <li><a href="#docs">Документы</a></li>
+      <li><a href="#articles">Статьи</a></li>
+      <li><a href="#videos">Видео</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<section id="main" class="hero">
+  <div class="container">
+   <div class="hero-grid" style="display:grid; grid-template-columns: 1fr 1.15fr; gap: 32px; align-items: start;">
+      <div class="hero-left">
+        <div class="badge hero-badge-big" style="background:var(--spruce);color:#fff;border-radius:12px;margin-bottom:16px;">Отопление без газа<br>Снижение затрат на электричество до 3 раз</div>
+        <h1>Тепловые насосы до -30°C, Аэродверь и Тепловизор в Вологодской области</h1>
+        <p style="margin-top:12px;">Подбор и установка систем «воздух–воздух» и «воздух–вода» для загородных домов. Не угадываю мощность по квадратным метрам — рассчитываю по фактическим теплопотерям здания. Работаю лично без посредников в Вологде, Череповце и районах области. Прозрачные условия: фиксированная смета до начала работ, договор, официальный чек и гарантия дилера.</p>
+        </p>
+
+        <div class="hero-targets">
+          <div class="hero-target-item">
+            <div class="hero-target-title">🏡 Дачи и дома в СНТ (лимит 5 кВт, 1 фаза)</div>
+            <div class="hero-target-desc">Потребляет всего 1,2–1,5 кВт вместо 5–6 кВт у электрокотла. Управление со смартфона из города.</div>
+          </div>
+          <div class="hero-target-item">
+            <div class="hero-target-title">🏠 Коттеджи ПМЖ без газа (50–150+ м²)</div>
+            <div class="hero-target-desc">Работа в паре с котлом или печью до −30 °C. Экономия на счетах за свет до 2,5–3 раз за зиму.</div>
+          </div>
+          <div class="hero-target-item">
+            <div class="hero-target-title">🏪 Бани,беседки, офисы, склады, ПВЗ и гаражные боксы</div>
+            <div class="hero-target-desc">Работает как тепловентилятор Volcano — мощный поток тепла сразу после включения, но без котла, труб и антифриза. Летом охлаждает как кондиционер.</div>
+          </div>
+        </div>
+        <a href="#contacts" class="btn btn-primary" style="display:block; width:100%; margin-top:14px;">Связаться со мной</a>
+      </div>
+      <div class="calc-box">
+        <h3>Предварительный расчет теплопотерь, мощности теплового насоса и экономии, для каркасного дома</h3>
+
+        <div class="f-group">
+          <label for="cArea">Площадь дома:</label>
+          <select id="cArea" onchange="calcHP()">
+            <option value="30">30 м² (дача / баня / ПВЗ)</option>
+            <option value="40">40 м²</option>
+            <option value="50">50 м²</option>
+            <option value="60">60 м²</option>
+            <option value="70" selected>70 м²</option>
+            <option value="80">80 м²</option>
+            <option value="90">90 м²</option>
+            <option value="100">100 м²</option>
+            <option value="110">110 м²</option>
+            <option value="120">120 м²</option>
+            <option value="130">130 м²</option>
+            <option value="140">140 м²</option>
+            <option value="150">150 м²</option>
+          </select>
+        </div>
+
+        <div class="f-group">
+          <label for="cInsul">Толщина утепления:</label>
+          <select id="cInsul" onchange="calcHP()">
+            <option value="95">100 мм (дача / слабое утепление)</option>
+            <option value="70" selected>150 мм (стандарт каркас)</option>
+            <option value="55">200 мм (теплый контур)</option>
+            <option value="45">250 мм (энергоэффективный дом)</option>
+          </select>
+        </div>
+
+        <div class="f-group">
+          <label for="cBackup">Наличие/отсутствие системы отопления в доме:</label>
+          <select id="cBackup" onchange="calcHP()">
+            <option value="0.80" selected>Есть печное / дровяное отопление (протопка в сильные морозы)</option>
+            <option value="0.80">Есть электроконвекторы (догрев в пиковые морозы)</option>
+            <option value="0.80">Есть электрокотел (резерв в сильные морозы)</option>
+            <option value="1.05">Догрева нет (основное отопление только тепловым насосом)</option>
+            <option value="1.00">Отопление только тепловым насосом для вновь проектируемого/строящегося дома</option>
+          </select>
+        </div>
+
+        <div class="calc-sec-title">1. Тепловой баланс и подбор оборудования:</div>
+        <div class="calc-grid-3">
+          <div class="calc-card">
+            <div class="calc-card-top">Пиковые теплопотери дома</div>
+            <div class="calc-card-val" id="resPeak">~ 4.9 кВт</div>
+            <div class="calc-card-bot">при расчетной температуре</div>
+          </div>
+          <div class="calc-card">
+            <div class="calc-card-top">Потребность в тепле за зиму</div>
+            <div class="calc-card-val" id="resSeasonHeat">12 595 кВт·ч</div>
+            <div class="calc-card-bot">за отопительный сезон (7 мес.)</div>
+          </div>
+          <div class="calc-card">
+            <div class="calc-card-top">Нужная мощность ТН</div>
+            <div class="calc-card-val" id="resPower">4.7 кВт</div>
+            <div class="calc-card-bot" id="resBtu">18 BTU (~5,5 кВт)</div>
+          </div>
+        </div>
+
+        <div class="rec-model">
+          <div class="rec-model-head">Рекомендуемый типоразмер:</div>
+          <div class="rec-model-val" id="resModel">18 BTU (1 блок, тепло до 5,5–5,8 кВт)</div>
+        </div>
+
+        <div class="calc-sec-title">2. Сравнение затрат (сельский тариф Вологодской обл. — 5,67 ₽/кВт·ч):</div>
+        <div class="calc-grid-3">
+          <div class="calc-card">
+            <div class="calc-card-top">Обычный электрокотел/электрообогреватель</div>
+            <div class="calc-card-val" id="resElCost">71 414 ₽</div>
+            <div class="calc-card-bot" id="resElKwh">сожрет 12 595 кВт·ч</div>
+          </div>
+          <div class="calc-card">
+            <div class="calc-card-top">Тепловой насос</div>
+            <div class="calc-card-val" id="resHpCost">22 317 ₽</div>
+            <div class="calc-card-bot" id="resHpKwh">израсходует 3 936 кВт·ч</div>
+          </div>
+          <div class="calc-card accent">
+            <div class="calc-card-top">Чистая экономия за отопительный сезон</div>
+            <div class="calc-card-val" id="resSaveRub">+ 49 097 ₽</div>
+            <div class="calc-card-bot" id="resSaveKwh">экономия 8 659 кВт·ч</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width:100%;margin-top:12px" onclick="sendCalcToForm()">Оставить заявку на точный расчет</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="bg-alt">
+  <div class="container">
+    <div class="about-box">
+      <div>
+        <h2 class="sec-title">О специалисте</h2>
+        <p style="margin-bottom:12px;">Привет, меня зовут Денис, и я занимаюсь энергоаудитом частных домов. Имею опыт в сфере строительства более 15 лет, а также профильное образование. В настоящее время помогаю владельцам загородных домов без магистрального газа сократить счета за электричество за счет грамотного утепления и внедрения современных тепловых насосов.</p>
+        <p style="margin-bottom:14px;">Моя задача — проверить герметичность и утепление дома с помощью специальных приборов, произвести расчет теплопотерь, а затем подобрать и установить надежный тепловой насос, который окупится за 1,5–2 отопительных сезона.</p>
+        <ul class="about-list">
+          <li><b>Магистратура ВоГУ</b> (Инженерно-строительный институт) по направлению «Строительство. Ресурсосберегающие технологии жизненного цикла инженерных сооружений и коммуникаций».</li>
+          <li><b>Бакалавриат ВИБ</b> (Вологодский институт бизнеса) по направлению «Товароведение и экспертиза товаров».</li>
+          <li><b>Профильная подготовка СПбПУ «Политех» (г. Санкт-Петербург):</b> по направлению «Современная тепловизионная диагностика объектов капитального строительства и инженерных систем».</li>
+          <li><b>Вологодский государственный университет:</b> участник научно-образовательного смотра-конкурса «Применение современных методов неразрушающего контроля теплозащиты зданий и сооружений».</li>
+        </ul>
+      </div>
+        <img src="photo-denis.jpg" alt="Андреев Денис Николаевич" style="width: 100%; border-radius: 12px; object-fit: cover;">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="sec-title">Инженерный подход к решению проблем вашего дома</h2>
+    <p class="sec-sub">Работаю лично — отвечаю своей репутацией за подбор техники и качество установки на каждом объекте.</p>
+    <div class="grid-3">
+      <div class="card"><div class="card-num">01</div><h3>Диагностика дома по ГОСТ</h3><p>Комплексная проверка: тепловизионный контроль теплоизоляции (ГОСТ Р 54852-2021) и испытание воздухопроницаемости аэродверью (ГОСТ 31167-2009).</p></div>
+      <div class="card"><div class="card-num">02</div><h3>Оценка теплозащиты и микроклимата</h3><p>Проверка сопротивления теплопередаче и кратности воздухообмена по СП 50.13330 (СНиП), а также параметров микроклимата по СанПиН 1.2.3685.</p></div>
+      <div class="card"><div class="card-num">03</div><h3>Честный отбор техники</h3><p>Предлагаю только проверенные тепловые насосы с электронным расширительным вентилем (ЭРВ) и тяжелыми теплообменниками.</p></div>
+      <div class="card"><div class="card-num">04</div><h3>Полный цикл: поставка и сервис</h3><p>Привожу технику под заказ, выполняю монтаж с обязательной вакуумацией контура, опрессовкой и дальнейшим техобслуживанием.</p></div>
+      <div class="card"><div class="card-num">05</div><h3>Прямые цены дилера</h3><p>Официальное сотрудничество с дистрибьюторами климатической техники — скидка 10% от розничной цены для моих заказчиков. Официальная гарантия до 5 лет!</p></div>
+      <div class="card"><div class="card-num">06</div><h3>Работа по договору и чеку</h3><p>Официальный статус самозанятого, прозрачная смета до начала работ и закрывающие чеки.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="bg-alt">
+  <div class="container">
+    <h2 class="sec-title">Услуги и стоимость работ</h2>
+    <p class="sec-sub">Выезжаю по Вологде, Череповцу и всей Вологодской области.</p>
+    <div class="grid-3">
+      <div class="service-card">
+        <div>
+          <span class="tag">Диагностика и энергоаудит</span>
+          <h3>Обследование дома тепловизором и аэродверью</h3>
+          <ul class="price-list">
+            <li><span>Тепловизионное обследование дома / бани</span><b>от 3 000 ₽</b></li>
+            <li><span>Испытание аэродверью (Blower Door Test)</span><b>от 6 000 ₽</b></li>
+            <li><span>Комплекс: Аэродверь + тепловизор</span><b>от 9 000 ₽</b></li>
+            <li><span>Составление официального отчета по тесту</span><b>от 5 000 ₽</b></li>
+            <li><span>Выезд по области и соседним регионам</span><b>от 100 ₽/км</b></li>
+          </ul>
+        </div>
+        <a href="#contacts" class="btn btn-primary">Записаться на обследование</a>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="tag">Монтаж и сервис</span>
+          <h3>Установка и обслуживание тепловых насосов</h3>
+          <ul class="price-list">
+            <li><span>Инженерный подбор модели под дом</span><b>Бесплатно*</b></li>
+            <li><span>Стандартный монтаж (каркас / дерево, трасса до 3 м)</span><b>от 15 000 ₽</b></li>
+            <li><span>Стандартный монтаж (кирпич / газобетон, трасса до 3 м)</span><b>от 18 000 ₽</b></li>
+          </ul>
+          <div style="font-size:12.5px; font-weight:700; color:var(--dark); margin: -6px 0 4px;">Цены на отдельные этапы работ:</div>
+          <ul class="price-list" style="margin-top:4px;">
+            <li><span>Вакуумация фреонового контура</span><b>1 500 ₽</b></li>
+            <li><span>Опрессовка азотом и/или поиск утечки</span><b>1 500 ₽</b></li>
+            <li><span>Диагностика неисправности</span><b>1 500 ₽</b></li>
+            <li><span>Дозаправка фреоном (R32 / R410A)</span><b>400 ₽ / 100 г</b></li>
+          </ul>
+          <p style="font-size:12px; color:var(--muted); margin-top:-8px; margin-bottom:14px;">* Бесплатно при заказе энергоаудита дома (или 1 500 ₽ онлайн-разбор).</p>
+        </div>
+        <a href="#contacts" class="btn btn-primary">Рассчитать монтаж под ключ</a>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="tag">Комплектующие</span>
+          <h3>Материалы для монтажа и защита от вибраций</h3>
+          <ul class="price-list">
+            <li><span>Наземная подставка для каркасных домов (без гула по стенам)</span><b>от 4 500 ₽</b></li>
+            <li><span>Антивибрационные подставки / опоры</span><b>от 500 ₽</b></li>
+            <li><span>Зимний комплект для наружного блока</span><b>от 5 000 ₽</b></li>
+            <li><span>Медная труба ГОСТ (стенка 0,76–0,81 мм) в изоляции</span><b>договорная</b></li>
+            <li><span>Кабель-канал и повороты для трассы</span><b>от 500 ₽</b></li>
+            <li><span>Кабель электрический для питания</span><b>от 500 ₽</b></li>
+            <li><span>Лента обмоточная для трассы</span><b>от 250 ₽</b></li>
+            <li><span>Усиленные кронштейны и защитные козырьки</span><b>от 1 500 ₽</b></li>
+            <li><span>Греющий кабель для дренажа и Wi-Fi модули</span><b>под заказ</b></li>
+          </ul>
+        </div>
+        <a href="#contacts" class="btn btn-primary">Заказать комплектующие</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="pumps" class="bg-white">
+  <div class="container">
+    <h2 class="sec-title">Тепловые насосы (отобранные модели с ЭРВ)</h2>
+    <div style="background:#e8f3f0; border:1px solid #b8dcd2; border-radius:10px; padding:12px 16px; margin: 12px 0 22px; font-size:14px; color:var(--dark); line-height:1.45;">
+      В карточках ниже указаны модели мощностью <strong>~5,5 кВт (18 BTU, на площадь 50–60 м²)</strong> с электронным расширительным вентилем (ЭРВ) и скидкой 10% от РРЦ. <strong>Под заказ привезу любую мощность — от 9 и 12 BTU (25–35 м²) до 24 BTU (70–80 м²)</strong> или мульти-сплит. <strong>По ряду моделей и при заказе с монтажом действует бесплатная доставка!</strong>
+    </div>
+    <div class="grid-3">
+      <!-- 1. Royal Clima Felicita -->
+      <div class="pump-card">
+        <div>
+          <div class="pump-badge">Самый выгодный на сегодня</div>
+          <div class="pump-img"><img src="royal-clima.jpg" alt="Royal Clima Felicita" style="max-width:100%; max-height:100%; object-fit:contain;"></div>
+          <h3>Royal Clima Felicita Heat Pump (RCI-FHE55HN)</h3>
+          <div class="price-block">
+            <span class="old-price">107 790 ₽</span>
+            <span class="new-price">97 010 ₽</span><span class="discount-pill">-10%</span>
+          </div>
+          <ul class="specs">
+            <li><b>Обогрев на улице:</b> до -30 °C</li>
+            <li><b>Завод и начинка:</b> Midea, Full DC + ЭРВ</li>
+            <li><b>Вес наружного блока:</b> 43,8 кг</li>
+            <li><b>Размер наружного блока:</b> 890×673×342 мм</li>
+            <li><b>SCOP / Допы:</b> 4,1(A++), Wi-Fi (Алиса), подогрев поддона</li>
+          </ul>
+        </div>
+        <a href="#contacts" class="btn btn-primary">Заказать со скидкой</a>
+      </div>
+
+      <!-- 2. FUNAI ONSEN -->
+      <div class="pump-card">
+        <div>
+          <div class="pump-badge">Премиум • Основное отопление</div>
+         <div class="pump-img"><img src="funai-onsen.jpg" alt="FUNAI ONSEN" style="max-width:100%; max-height:100%; object-fit:contain;"></div>
+          <h3>FUNAI ONSEN FULL DC (RAC-I-ON55HP.D01)</h3>
+          <div class="price-block">
+            <span class="old-price">165 690 ₽</span>
+            <span class="new-price">149 120 ₽</span><span class="discount-pill">-10%</span>
+          </div>
+          <ul class="specs">
+            <li><b>Обогрев на улице:</b> до -30 °C (2-ступ. компрессор)</li>
+            <li><b>Завод и начинка:</b> GREE, Full DC + 2 ЭРВ</li>
+            <li><b>Вес наружного блока:</b> 62,5 кг</li>
+            <li><b>Размер наружного блока:</b> 965×700×396 мм</li>
+            <li><b>SCOP / Допы:</b> 5,10 (A+++), встроенный Wi-Fi</li>
+          </ul>
+        </div>
+        <a href="#contacts" class="btn btn-primary">Заказать со скидкой</a>
+      </div>
+
+      <!-- 3. Ballu Ice Peak -->
+      <div class="pump-card">
+        <div>
+          <div class="pump-badge">Проверенный зимний хит</div>
+          <div class="pump-img"><img src="ballu-icepeak.jpg" alt="Ballu Ice Peak" style="max-width:100%; max-height:100%; object-fit:contain;"></div>
+          <h3>Ballu Ice Peak DC (BSPKI-18HN8_V4)</h3>
+          <div class="price-block">
+            <span class="old-price">119 990 ₽</span>
+            <span class="new-price">107 990 ₽</span><span class="discount-pill">-10%</span>
+          </div>
+          <ul class="specs">
+            <li><b>Обогрев на улице:</b> до -30 °C</li>
+            <li><b>Завод и начинка:</b> Midea, Full DC + ЭРВ</li>
+            <li><b>Вес наружного блока:</b> 43,8 кг</li>
+            <li><b>Размер наружного блока:</b> 890×673×342 мм</li>
+            <li><b>SCOP / Допы:</b> 4,1 (A++), подогрев поддона и картера</li>
+          </ul>
+        </div>
+        <a href="#contacts" class="btn btn-primary">Заказать со скидкой</a>
+      </div>
+
+      <!-- 4. MDV Nordic -->
+      <div class="pump-card">
+        <div>
+          <div class="pump-badge">Промышленная надежность</div>
+         <div class="pump-img"><img src="mdv-nordic.jpg" alt="MDV Nordic" style="max-width:100%; max-height:100%; object-fit:contain;"></div>
+          <h3>MDV Nordic Heat Pump (MDSAN-18HRFN8)</h3>
+          <div class="price-block">
+            <span class="old-price">121 300 ₽</span>
+            <span class="new-price">109 170 ₽</span><span class="discount-pill">-10%</span>
+          </div>
+          <ul class="specs">
+            <li><b>Обогрев на улице:</b> до -30 °C</li>
+            <li><b>Завод и начинка:</b> Собственный завод Midea, ЭРВ</li>
+            <li><b>Вес наружного блока:</b> 43,8 кг</li>
+            <li><b>Размер наружного блока:</b> 890×673×342 мм</li>
+            <li><b>SCOP / Допы:</b> 4,1 (A++), зимний комплект с завода</li>
+          </ul>
+        </div>
+        <a href="#contacts" class="btn btn-primary">Заказать со скидкой</a>
+      </div>
+
+      <!-- 5. Thaicon SensAIR -->
+      <div class="pump-card">
+        <div>
+          <div class="pump-badge">Надежный и качественный</div>
+          <div class="pump-img"><img src="thaicon-sensair.jpg" alt="Thaicon SensAIR" style="max-width:100%; max-height:100%; object-fit:contain;"></div>
+          <h3>Thaicon SensAIR (TL-RWS50-FR)</h3>
+          <div class="price-block">
+            <span class="old-price">106 500 ₽</span>
+            <span class="new-price">95 850 ₽</span><span class="discount-pill">-10%</span>
+          </div>
+          <ul class="specs">
+            <li><b>Обогрев на улице:</b> до -25 °C</li>
+            <li><b>Завод и начинка:</b> TCL, Full DC + ЭРВ</li>
+            <li><b>Вес наружного блока:</b> 38,0 кг</li>
+            <li><b>Размер наружного блока:</b> 853×602×349 мм</li>
+            <li><b>SCOP / Допы:</b> 4,6 (A++), Wi-Fi, УФ-стерилизация</li>
+          </ul>
+        </div>
+        <a href="#contacts" class="btn btn-primary">Заказать со скидкой</a>
+      </div>
+
+      <!-- 6. Royal Thermo Fenix DC -->
+      <div class="pump-card">
+        <div>
+          <div class="pump-badge">Сверхмощный тепловой насос</div>
+          <div class="pump-img"><img src="royal-thermo-fenix.jpg" alt="Royal Thermo Fenix" style="max-width:100%; max-height:100%; object-fit:contain;"></div>
+          <h3>Royal Thermo Fenix DC (RTFI-18HN8)</h3>
+          <div class="price-block">
+            <span class="old-price">144 300 ₽</span>
+            <span class="new-price">129 870 ₽</span><span class="discount-pill">-10%</span>
+          </div>
+          <ul class="specs">
+            <li><b>Обогрев на улице:</b> до -30 °C (2-ступ. компрессор)</li>
+            <li><b>Завод и начинка:</b> GREE, Full DC + 2 ЭРВ</li>
+            <li><b>Вес наружного блока:</b> 62,5 кг</li>
+            <li><b>Размер наружного блока:</b> 965×700×396 мм</li>
+            <li><b>SCOP / Допы:</b> 5,10 (A+++), до 9,2 кВт тепла на пике</li>
+          </ul>
+        </div>
+        <a href="#contacts" class="btn btn-primary">Заказать со скидкой</a>
+      </div>
+
+      <!-- 7. Electrolux Viking 2.0 -->
+      <div class="pump-card">
+        <div>
+          <div class="pump-badge">Флагман для суровых зим</div>
+          <div class="pump-img"><img src="electrolux-viking.jpg" alt="Electrolux Viking 2.0" style="max-width:100%; max-height:100%; object-fit:contain;"></div>
+          <h3>Electrolux Viking 2.0 (EACS/I-18HVI/N8_21Y)</h3>
+          <div class="price-block">
+            <span class="old-price">165 990 ₽</span>
+            <span class="new-price">149 390 ₽</span><span class="discount-pill">-10%</span>
+          </div>
+          <ul class="specs">
+            <li><b>Обогрев на улице:</b> до -30 °C (2-ступ. компрессор)</li>
+            <li><b>Завод и начинка:</b> GREE, Full DC + 2 ЭРВ</li>
+            <li><b>Вес наружного блока:</b> 62,5 кг</li>
+            <li><b>Размер наружного блока:</b> 965×700×396 мм</li>
+            <li><b>SCOP / Допы:</b> 5,10 (A+++), рекордно тихий от 18 дБ</li>
+          </ul>
+        </div>
+        <a href="#contacts" class="btn btn-primary">Заказать со скидкой</a>
+      </div>
+
+      <!-- 8. Воздух - Вода -->
+      <div class="pump-card">
+        <div>
+          <div class="pump-badge">Для теплых полов и радиаторов</div>
+          <div class="pump-img"><img src="air-water.jpg" alt="Тепловой насос Воздух Вода" style="max-width:100%; max-height:100%; object-fit:contain;"></div>
+          <h3>Тепловые насосы «Воздух — Вода»</h3>
+          <div class="price-block">
+            <span class="old-price">Индивидуальный проект</span>
+            <span class="new-price">Подбор под дом</span>
+          </div>
+          <ul class="specs">
+            <li><b>Назначение:</b> нагрев водяного теплого пола и обратки котла</li>
+            <li><b>Схема:</b> заводские гидромодули или обвязка через ППТО</li>
+            <li><b>Защита:</b> антифриз, контроль протока и резерв ТЭНами</li>
+            <li><b>Расчет:</b> строго по теплопотерям вашего здания</li>
+          </ul>
+        </div>
+        <a href="#contacts" class="btn btn-outline">Заказать расчет системы</a>
+      </div>
+
+      <!-- 9. Мульти-сплит системы -->
+      <div class="pump-card">
+        <div>
+          <div class="pump-badge">Для домов с закрытыми спальнями</div>
+          <div class="pump-img"><img src="multisplit.jpg" alt="Мульти-сплит система" style="max-width:100%; max-height:100%; object-fit:contain;"></div>
+          <h3>Мульти-сплит системы (2–4 комнаты)</h3>
+          <div class="price-block">
+            <span class="old-price">1 наружный + 2–4 внутренних</span>
+            <span class="new-price">Подбор под планировку</span>
+          </div>
+          <ul class="specs">
+            <li><b>Назначение:</b> независимый обогрев спален при закрытых дверях</li>
+            <li><b>Начинка:</b> инвертор с отдельным ЭРВ на каждый порт</li>
+            <li><b>Эстетика:</b> всего один наружный блок на земле у дома</li>
+            <li><b>Бренды:</b> Royal Clima, FUNAI, MDV, Hisense</li>
+          </ul>
+        </div>
+        <a href="#contacts" class="btn btn-outline">Подобрать комплект</a>
+      </div>
+    </div>
+    <p style="font-size:13px; color:#526475; margin-top:16px; text-align:center;">
+      * Цены указаны за оборудование в заводской комплектации, актуальны на момент публикации и могут меняться в зависимости от курса и наличия на складе дистрибьютора. Точную стоимость уточняйте при обращении.
+    </p>
+  </div>
+</section>
+
+<section id="docs" class="bg-alt">
+  <div class="container">
+    <h2 class="sec-title">Документы и квалификация</h2>
+    <p class="sec-sub">Подтвержденная профильная подготовка и официальные сертификаты.</p>
+    <div class="grid-4">
+      <div class="doc-item" style="cursor:pointer" onclick="openDoc('doc-vogu.jpg', 'Диплом магистра ВоГУ')"><div class="doc-box"><img src="doc-vogu.jpg" alt="Диплом магистра ВоГУ" style="max-width:100%; max-height:100%; object-fit:contain;"></div><b>Диплом магистра ВоГУ</b><div style="font-size:11.5px; color:var(--spruce); margin-top:4px;">Нажмите, чтобы увеличить</div></div>
+      <div class="doc-item" style="cursor:pointer" onclick="openDoc('doc-polytech.jpg', 'Сертификат СПбПУ «Политех»')"><div class="doc-box"><img src="doc-polytech.jpg" alt="Сертификат СПбПУ Политех" style="max-width:100%; max-height:100%; object-fit:contain;"></div><b>Сертификат СПбПУ «Политех»</b><div style="font-size:11.5px; color:var(--spruce); margin-top:4px;">Нажмите, чтобы увеличить</div></div>
+      <div class="doc-item" style="cursor:pointer" onclick="openDoc('doc-dealer.jpg', 'Сертификат дилера')"><div class="doc-box"><img src="doc-dealer.jpg" alt="Сертификат дилера" style="max-width:100%; max-height:100%; object-fit:contain;"></div><b>Сертификат дилера</b><div style="font-size:11.5px; color:var(--spruce); margin-top:4px;">Нажмите, чтобы увеличить</div></div>
+      <div class="doc-item" style="cursor:pointer" onclick="openDoc('doc-cert.jpg', 'Квалификация специалиста')"><div class="doc-box"><img src="doc-cert.jpg" alt="Квалификация специалиста" style="max-width:100%; max-height:100%; object-fit:contain;"></div><b>Квалификация специалиста</b><div style="font-size:11.5px; color:var(--spruce); margin-top:4px;">Нажмите, чтобы увеличить</div></div>
+
+      <div class="doc-item" style="cursor:pointer" onclick="openDoc('doc-5.jpg', 'Диплом бакалавра ВИБ')"><div class="doc-box"><img src="doc-5.jpg" alt="Диплом бакалавра ВИБ" style="max-width:100%; max-height:100%; object-fit:contain;"></div><b>Диплом бакалавра ВИБ</b><div style="font-size:11.5px; color:var(--spruce); margin-top:4px;">Нажмите, чтобы увеличить</div></div>
+      <div class="doc-item" style="cursor:pointer" onclick="openDoc('doc-6.jpg', 'Документ 6')"><div class="doc-box"><img src="doc-6.jpg" alt="Место 2" style="max-width:100%; max-height:100%; object-fit:contain;"></div><b>Место 2</b><div style="font-size:11.5px; color:var(--spruce); margin-top:4px;">Нажмите, чтобы увеличить</div></div>
+      <div class="doc-item" style="cursor:pointer" onclick="openDoc('doc-7.jpg', 'Документ 7')"><div class="doc-box"><img src="doc-7.jpg" alt="Место 3" style="max-width:100%; max-height:100%; object-fit:contain;"></div><b>Место 3</b><div style="font-size:11.5px; color:var(--spruce); margin-top:4px;">Нажмите, чтобы увеличить</div></div>
+      <div class="doc-item" style="cursor:pointer" onclick="openDoc('doc-8.jpg', 'Документ 8')"><div class="doc-box"><img src="doc-8.jpg" alt="Место 4" style="max-width:100%; max-height:100%; object-fit:contain;"></div><b>Место 4</b><div style="font-size:11.5px; color:var(--spruce); margin-top:4px;">Нажмите, чтобы увеличить</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="articles" style="background: var(--bg);">
+  <div class="container">
+    <h2 class="sec-title">Полезные статьи</h2>
+    <p class="sec-sub">Нажмите на любую статью, чтобы открыть подробный разбор с пояснениями.</p>
+    <div class="grid-3">
+      <div class="card" style="cursor:pointer" onclick="openArt(0)">
+        <h3>Что такое аэродверь и зачем она нужна</h3>
+        <p>Как тест на герметичность (Blower Door) находит скрытые щели до начала отделки и экономит бюджет на отопление.</p>
+        <p style="color:var(--spruce);font-weight:700;margin-top:10px">Читать статью →</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="openArt(1)">
+        <h3>Плюсы тепловизионной диагностики частного дома</h3>
+        <p>Что покажет тепловизор в стенах, кровле, окнах и теплых полах и почему лучше делать осмотр в холодное время года.</p>
+        <p style="color:var(--spruce);font-weight:700;margin-top:10px">Читать статью →</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="openArt(2)">
+        <h3>Тепловой насос «воздух–воздух» и «воздух–вода»</h3>
+        <p>Принцип работы, реальная экономия электроэнергии и как выбрать подходящую схему под ваш дом.</p>
+        <p style="color:var(--spruce);font-weight:700;margin-top:10px">Читать статью →</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="openArt(3)">
+        <h3>Важные параметры: ЭРВ, вес блока и SCOP</h3>
+        <p>Почему обычный кондиционер «до -20°C» не греет в мороз и на какие цифры в паспорте нужно смотреть в первую очередь.</p>
+        <p style="color:var(--spruce);font-weight:700;margin-top:10px">Читать статью →</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="openArt(4)">
+        <h3>Мульти-сплит система: плюсы и минусы</h3>
+        <p>Когда лучше поставить один наружный блок на 2–3 спальни, а когда выгоднее смонтировать два отдельных сплита.</p>
+        <p style="color:var(--spruce);font-weight:700;margin-top:10px">Читать статью →</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="openArt(5)">
+        <h3>7 в 1, что умеет современный тепловой насос</h3>
+        <p>От замены тепловентиляторов Volcano и разгона тепла от печи до осушения бань от плесени и приточной вентиляции.</p>
+        <p style="color:var(--spruce);font-weight:700;margin-top:10px">Читать статью →</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="openArt(6)">
+        <h3>Расчет выгоды на каркаснике 100 м² (Вологда)</h3>
+        <p>Пошаговый теплотехнический расчет по стенам, полу на сваях и окнам: сколько реально экономит ТН за зиму.</p>
+        <p style="color:var(--spruce);font-weight:700;margin-top:10px">Читать статью →</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="openArt(7)">
+        <h3>Негласный рейтинг заводов-производителей</h3>
+        <p>Кто на самом деле собирает сплит-системы (Gree, Midea, Hisense, TCL) и почему в России кондиционеры не производят.</p>
+        <p style="color:var(--spruce);font-weight:700;margin-top:10px">Читать статью →</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="openArt(8)">
+        <h3>Компрессор — сердце теплового насоса</h3>
+        <p>Почему в мороз работает только инвертор с ЭРВ и какие компрессоры стоят внутри: GMCC, Sanyo, Gree, Highly.</p>
+        <p style="color:var(--spruce);font-weight:700;margin-top:10px">Читать статью →</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="openArt(9)">
+        <h3>Реальная зима в Вологде и Череповце vs −30 °C (2025-2026)</h3>
+        <p>Сколько дней на самом деле держатся морозы ниже −20 °C по архиву метеостанций 2025–2026 и что говорит СП «Строительная климатология».</p>
+        <p style="color:var(--spruce);font-weight:700;margin-top:10px">Читать статью →</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="openArt(10)">
+        <h3>Что такое BTU (9, 12, 18, 24) и сколько это квадратов и киловатт</h3>
+        <p>Простая расшифровка «девяток», «двенашек» и «восемнашек»: как перевести BTU в киловатты тепла и почему нельзя подбирать только по площади.</p>
+        <p style="color:var(--spruce);font-weight:700;margin-top:10px">Читать статью →</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="videos" class="bg-white">
+  <div class="container">
+    <h2 class="sec-title">Полезные видео о тепловых насосах</h2>
+    <p class="sec-sub">Подборка наглядных видеоматериалов о работе, устройстве и применении тепловых насосов (открываются в плеере VK Видео).</p>
+
+    <div class="grid-3">
+      <!-- Видео 1 -->
+      <a href="https://vkvideo.ru/video-233026933_456239020" target="_blank" class="card" style="text-decoration:none; display:flex; flex-direction:column; justify-content:space-between; padding:16px;">
+        <div>
+          <div style="position:relative; height:160px; border-radius:8px; overflow:hidden; margin-bottom:12px; background:#1d2b38;">
+            <img src="video1.jpg" alt="Отзыв о тепловом насосе" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position:absolute; inset:0; background:rgba(20,32,44,0.38); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff;">
+              <div style="width:46px; height:46px; border-radius:50%; background:rgba(27,94,76,0.92); display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom:5px; box-shadow:0 4px 12px rgba(0,0,0,0.3);">▶</div>
+              <span style="font-size:12px; font-weight:600; text-shadow:0 1px 3px rgba(0,0,0,0.6);">Смотреть на VK Видео</span>
+            </div>
+          </div>
+          <h3 style="font-size:16px; color:var(--dark); margin-bottom:6px;">Отзыв о тепловом насосе «воздух–воздух»</h3>
+          <p style="font-size:13px; color:var(--muted);">Реальный опыт эксплуатации зимой вместо печи и электроконвекторов.</p>
+        </div>
+        <span style="color:var(--spruce); font-weight:700; font-size:13.5px; margin-top:12px; display:block;">Открыть видео →</span>
+      </a>
+
+      <!-- Видео 2 -->
+      <a href="https://vkvideo.ru/video-76843176_456239053" target="_blank" class="card" style="text-decoration:none; display:flex; flex-direction:column; justify-content:space-between; padding:16px;">
+        <div>
+          <div style="position:relative; height:160px; border-radius:8px; overflow:hidden; margin-bottom:12px; background:#1d2b38;">
+            <img src="video2.jpg" alt="Тепловой насос воздух–воздух" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position:absolute; inset:0; background:rgba(20,32,44,0.38); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff;">
+              <div style="width:46px; height:46px; border-radius:50%; background:rgba(27,94,76,0.92); display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom:5px; box-shadow:0 4px 12px rgba(0,0,0,0.3);">▶</div>
+              <span style="font-size:12px; font-weight:600; text-shadow:0 1px 3px rgba(0,0,0,0.6);">Смотреть на VK Видео</span>
+            </div>
+          </div>
+          <h3 style="font-size:16px; color:var(--dark); margin-bottom:6px;">Тепловой насос воздух–воздух: как отапливать загородный дом и экономить на электричестве</h3>
+          <p style="font-size:13px; color:var(--muted);">Наглядный разбор работы теплового насоса в системе отопления.</p>
+        </div>
+        <span style="color:var(--spruce); font-weight:700; font-size:13.5px; margin-top:12px; display:block;">Открыть видео →</span>
+      </a>
+
+      <!-- Видео 3 -->
+      <a href="https://vkvideo.ru/video-29539730_456239274" target="_blank" class="card" style="text-decoration:none; display:flex; flex-direction:column; justify-content:space-between; padding:16px;">
+        <div>
+          <div style="position:relative; height:160px; border-radius:8px; overflow:hidden; margin-bottom:12px; background:#1d2b38;">
+            <img src="video3.jpg" alt="Тепловой насос воздух-воздух" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position:absolute; inset:0; background:rgba(20,32,44,0.38); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff;">
+              <div style="width:46px; height:46px; border-radius:50%; background:rgba(27,94,76,0.92); display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom:5px; box-shadow:0 4px 12px rgba(0,0,0,0.3);">▶</div>
+              <span style="font-size:12px; font-weight:600; text-shadow:0 1px 3px rgba(0,0,0,0.6);">Смотреть на VK Видео</span>
+            </div>
+          </div>
+          <h3 style="font-size:16px; color:var(--dark); margin-bottom:6px;">Тепловой насос «воздух-воздух»: отопление без газа и дров</h3>
+          <p style="font-size:13px; color:var(--muted);">Семинар ГК АЯК. Выступление Антона Попова, продакт-менеджера MDV, на онлайн-форуме АВОК «Современный загородный дом».</p>
+        </div>
+        <span style="color:var(--spruce); font-weight:700; font-size:13.5px; margin-top:12px; display:block;">Открыть видео →</span>
+      </a>
+
+      <!-- Видео 4 -->
+      <a href="https://vkvideo.ru/video-227063354_456239035" target="_blank" class="card" style="text-decoration:none; display:flex; flex-direction:column; justify-content:space-between; padding:16px;">
+        <div>
+          <div style="position:relative; height:160px; border-radius:8px; overflow:hidden; margin-bottom:12px; background:#1d2b38;">
+            <img src="video4.jpg" alt="Тепловые насосы MDV воздух-вода" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position:absolute; inset:0; background:rgba(20,32,44,0.38); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff;">
+              <div style="width:46px; height:46px; border-radius:50%; background:rgba(27,94,76,0.92); display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom:5px; box-shadow:0 4px 12px rgba(0,0,0,0.3);">▶</div>
+              <span style="font-size:12px; font-weight:600; text-shadow:0 1px 3px rgba(0,0,0,0.6);">Смотреть на VK Видео</span>
+            </div>
+          </div>
+          <h3 style="font-size:16px; color:var(--dark); margin-bottom:6px;">Тепловые насосы MDV «воздух–вода»</h3>
+          <p style="font-size:13px; color:var(--muted);">Вебинар, обзор модельного ряда. Спикер: Марина Кононова, бренд-менеджер MDV.</p>
+        </div>
+        <span style="color:var(--spruce); font-weight:700; font-size:13.5px; margin-top:12px; display:block;">Открыть видео →</span>
+      </a>
+
+      <!-- Видео 5 -->
+      <a href="https://vkvideo.ru/video-219172795_456239041" target="_blank" class="card" style="text-decoration:none; display:flex; flex-direction:column; justify-content:space-between; padding:16px;">
+        <div>
+          <div style="position:relative; height:160px; border-radius:8px; overflow:hidden; margin-bottom:12px; background:#1d2b38;">
+            <img src="video5.jpg" alt="Тепловые насосы воздух-воздух MDV INFINI Nordic" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position:absolute; inset:0; background:rgba(20,32,44,0.38); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff;">
+              <div style="width:46px; height:46px; border-radius:50%; background:rgba(27,94,76,0.92); display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom:5px; box-shadow:0 4px 12px rgba(0,0,0,0.3);">▶</div>
+              <span style="font-size:12px; font-weight:600; text-shadow:0 1px 3px rgba(0,0,0,0.6);">Смотреть на VK Видео</span>
+            </div>
+          </div>
+          <h3 style="font-size:16px; color:var(--dark); margin-bottom:6px;">Тепловые насосы «воздух–воздух» MDV серии INFINI Nordic Heat Pump</h3>
+          <p style="font-size:13px; color:var(--muted);">Обзор инверторных кондиционеров с функцией теплового насоса MDV.</p>
+        </div>
+        <span style="color:var(--spruce); font-weight:700; font-size:13.5px; margin-top:12px; display:block;">Открыть видео →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="contacts" class="contact-sec">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <span class="tag" style="background:rgba(255,255,255,.15);color:#fff">Связаться напрямую</span>
+        <h2 class="sec-title" style="color:#fff">Готов рассчитать решение для вашего дома!</h2>
+        <p style="color:#cbd8e6;margin-top:10px">Пишите или звоните — обсудим площадь дома, текущее отопление и подберем оптимальный вариант без навязывания лишних услуг.</p>
+        <a href="tel:+79964962576" class="c-link"><span><b>Телефон:</b> +7 (996) 496-25-76 (Денис)</span><span>Позвонить →</span></a>
+        <a href="mailto:gazanet35@ya.ru" class="c-link"><span><b>Электронная почта:</b> gazanet35@ya.ru</span><span>Написать →</span></a>
+        <a href="https://t.me/+79964962576" target="_blank" class="c-link"><span><b>Мессенджеры (Telegram / MAX):</b> +7 (996) 496-25-76</span><span>Перейти →</span></a>
+        <a href="https://www.avito.ru/vologda/predlozheniya_uslug/aerodver._teplovizor._obsledovanie_pomescheniy_8377937717" target="_blank" class="c-link"><span><b>Профиль на Авито</b></span><span>Открыть →</span></a>
+      </div>
+      <div class="form-box" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <h3>Быстрая заявка на почту</h3>
+          <p>Заполните данные о доме — заявка сразу придет мне в работу</p>
+        </div>
+        <form id="bottomOrderForm" onsubmit="submitGoogleForm(event)">
+          <div class="f-group">
+            <label>Ваше имя и город / район *</label>
+            <input type="text" name="name" id="botName" required placeholder="Например: Алексей, Череповец">
+          </div>
+          <div class="f-group">
+            <label>Телефон, мессенджер или e-mail для связи *</label>
+            <input type="text" name="phone" id="botPhone" required placeholder="Например: +7 (900) 123-45-67 или @telegram">
+          </div>
+          <div class="f-group">
+            <label>Что интересует?</label>
+            <select name="service" id="botServ">
+              <option>Подбор и монтаж теплового насоса</option>
+              <option>Тепловизионное обследование / Аэродверь</option>
+              <option>Комплекс: энергоаудит + отопление под ключ</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label>Площадь дома и текущее отопление</label>
+            <input type="text" name="comment" id="botDet" placeholder="Например: 120 м², газобетон/каркас, электрокотел">
+          </div>
+          <button type="submit" id="botSubmitBtn" class="btn btn-primary" style="width:100%">Отправить заявку</button>
+          <div id="botFormResult" style="margin-top:10px; font-size:13.5px; font-weight:600; text-align:center;"></div>
+        </form>
+      </div>
+
+      <script>
+      async function submitGoogleForm(e) {
+        e.preventDefault();
+        const form = document.getElementById('bottomOrderForm');
+        const btn = document.getElementById('botSubmitBtn');
+        const resBox = document.getElementById('botFormResult');
+        const origText = btn.textContent;
+
+        const params = new URLSearchParams({
+          name: document.getElementById('botName').value,
+          phone: document.getElementById('botPhone').value,
+          service: document.getElementById('botServ').value,
+          comment: document.getElementById('botDet').value
+        });
+
+        btn.disabled = true;
+        btn.textContent = 'Отправка...';
+        resBox.textContent = '';
+
+        try {
+          await fetch('https://script.google.com/macros/s/AKfycbwxxwCa-MhY5ykPRcjDYiiaBxlAaLJB6WCBqjGH3r--923ssp72SsYaV1u-4gxE6oNSow/exec?' + params.toString(), {
+            method: 'GET',
+            mode: 'no-cors'
+          });
+          resBox.style.color = '#1b5e4c';
+          resBox.textContent = '✓ Заявка отправлена! Скоро свяжусь с вами.';
+          form.reset();
+        } catch (err) {
+          resBox.style.color = '#c0392b';
+          resBox.textContent = 'Ошибка сети. Свяжитесь по телефону +7 (996) 496-25-76.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+      </script>
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 КЛИМАТ35.RU — Все права защищены.</div>
+</footer>
+
+<div id="artModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,30,.78);z-index:2000;padding:20px;overflow-y:auto" onclick="if(event.target===this)closeArt()">
+  <div style="max-width:780px;margin:30px auto;background:#fff;border-radius:14px;padding:32px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.3)">
+    <button onclick="closeArt()" style="position:absolute;top:16px;right:18px;border:none;background:#e8eef3;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer">×</button>
+    <h2 id="artTitle" style="color:var(--dark);margin-bottom:16px;padding-right:36px"></h2>
+    <div id="artBody" style="color:var(--text);font-size:15.5px;line-height:1.7"></div>
+  </div>
+</div>
+
+<script>
+const articles = [
+  {
+    title: "Что такое аэродверь и зачем она нужна",
+    body: "<p><b>Аэродверь (Blower Door Test)</b> — это профессиональный измерительный комплекс, который устанавливается в дверной проем дома и создает контролируемую разницу давлений (разрежение или избыточное давление) между улицей и помещением.</p><br><p><b>Зачем проводить тест до чистовой отделки:</b> даже при толщине утеплителя 200–250 мм дом может терять до 40% тепла через микрощели в пароизоляции, стыках плит, углах и монтажных швах окон. При разрежении уличный холодный воздух активно затягивается через все неплотности, и тепловизор в паре с дыммашиной показывает каждый дефект с точностью до сантиметра.</p><br><p><b>Что вы получаете:</b> точное значение кратности воздухообмена (n50) по ГОСТ, карту всех мест продувания и возможность устранить брак строителей до зашивки стен гипсокартоном или вагонкой.</p>"
+  },
+  {
+    title: "Плюсы тепловизионной диагностики частного дома",
+    body: "<p><b>Тепловизионное обследование</b> позволяет увидеть скрытые дефекты конструкции без вскрытия стен, полов и кровли.</p><br><p><b>Основные задачи, которые решает осмотр:</b></p><ul style='margin:10px 0 10px 20px'><li>Поиск участков с просевшим, намокшим или отсутствующим утеплителем в стенах и мансарде;</li><li>Проверка качества монтажа окон, дверей и откосов;</li><li>Трассировка труб водяного теплого пола и поиск мест перегрева электропроводки;</li><li>Оценка реальных теплопотерь дома перед подбором мощности теплового насоса.</li></ul><br><p>Оптимальное время для обследования — когда разница температур между домом и улицей составляет от 10–15 °C и выше.</p>"
+  },
+  {
+    title: "Тепловой насос «воздух–воздух» и «воздух–вода»",
+    body: "<p><b>Тепловой насос</b> не вырабатывает тепло сжиганием топлива или прямым нагревом тэна, а переносит бесплатную тепловую энергию из уличного воздуха в дом. На 1 кВт затраченной электроэнергии он выдает от 2,5 до 4,5 кВт тепла.</p><br><p><b>Система «Воздух — Воздух»:</b> нагревает непосредственно воздух в помещении. Идеально подходит для домов с электрокотлом или конвекторами: в Вологодской области средняя зимняя температура держится около -5 °C, поэтому 85–90% отопительного сезона насос тянет сам с экономией в 2,5–3 раза, а штатное отопление страхует только в редкие морозы ниже -25 °C.</p><br><p><b>Система «Воздух — Вода»:</b> передает тепло через паяный пластинчатый теплообменник (ППТО) в водяной теплый пол или систему радиаторов, работая как экономичный котёл.</p>"
+  },
+  {
+    title: "Важные параметры при выборе: ЭРВ, вес блока и SCOP",
+    body: "<p>Обычный бытовой кондиционер с надписью «обогрев до -20 °C» в реальный мороз превращается в дорогой обогреватель. Настоящий зимний тепловой насос отличают три главных параметра:</p><br><p><b>1. Наличие ЭРВ (электронного расширительного вентиля).</b> В дешевых моделях стоит капиллярная трубка, которая не умеет точно дозировать фреон при низком давлении на улице. ЭРВ электронно регулирует подачу хладагента в любых морозах, сохраняя высокий КПД.</p><br><p><b>2. Вес и размер наружного блока.</b> У обычного 18-го кондиционера наружный блок весит 27–30 кг. У полноценного теплового насоса той же мощности вес составляет <b>от 38 до 62,5 кг</b> — внутри стоит увеличенный двухрядный или трехрядный теплообменник и мощный компрессор (часто двухступенчатый, с впрыском EVI).</p><br><p><b>3. Коэффициент SCOP.</b> Показывает сезонную эффективность за всю зиму. Значения <b>4,6 – 5,1</b> означают, что за весь отопительный сезон система в среднем отдает в 4,5–5 раз больше тепла, чем потребляет из розетки.</p>"
+  },
+  {
+    title: "Мульти-сплит система: плюсы и минусы для частного дома",
+    body: "<p><b>Мульти-сплит система</b> позволяет подключить к одному мощному наружному блоку от 2 до 5 внутренних блоков в разных комнатах (причем в каждом порту установлен свой ЭРВ).</p><br><p><b>Плюсы:</b> всего один наружный блок на участке или фасаде; возможность поддерживать комфортную температуру в изолированных спальнях с закрытыми дверями без сквозняков и лишнего шума.</p><br><p><b>Минусы:</b> более высокий расход медной трубы (трассы тянутся от одного угла дома до каждой комнаты) и отсутствие резервирования — при выходе из строя или уходе в оттайку единственного наружного блока пауза в нагреве происходит сразу во всех комнатах. Поэтому для дома 100–150 м² часто оптимальна гибридная схема: отдельный мощный тепловой насос на 1-й этаж + мульти-сплит на 2–3 спальни мансарды.</p>"
+  },
+  {
+    title: "7 в 1, что умеет современный тепловой насос, помимо экономии электричества в 3 раза",
+    body: "<p>Покупая один качественный инверторный тепловой насос «воздух–воздух», вы закрываете сразу <b>семь бытовых и инженерных задач</b> в доме, на даче или в коммерческом помещении:</p><br><p><b>1. Экономичное отопление до −30 °C.</b> Потребляет из розетки в 2,5–3 раза меньше электроэнергии, чем электрокотел или конвекторы, и окупается за 1,5–2 отопительных сезона.</p><br><p><b>2. Полноценный кондиционер летом.</b> Спасает мансарду и каркасный дом от июльской жары и духоты без покупки и монтажа отдельной сплит-системы.</p><br><p><b>3. Вентилятор-рециркулятор (усилитель печи и батарей).</b> В режиме обычного обдува (потребляет всего 20–30 Вт, как лампочка!) внутренний блок забирает горячий воздух от печи, камина или радиаторов из-под потолка и опускает его вниз. Это решает главную проблему каркасников — холодный пол и сырые углы, а заодно увеличивает теплосъем.</p><br><p><b>4. Простая замена промышленным тепловентиляторам Volcano.</b> Для гаражных боксов, складов, автосервисов, магазинов и ПВЗ тепловой насос дает такой же мощный направленный поток тепла сразу после включения, но не требует водяного котла, труб, насосов и дорогого антифриза.</p><br><p><b>5. Осушитель воздуха (защита дач и бань от плесени).</b> В банях и домах периодического проживания при перепадах температур на стенах выпадает конденсат. Режим осушения убирает лишнюю влагу и защищает отделку от грибка и затхлости.</p><br><p><b>6. Очиститель и обеззараживатель воздуха.</b> Фильтры тонкой очистки (включая HEPA в старших сериях), УФ-стерилизация и ионизация задерживают пыль и подавляют бактерии.</p><br><p><b>7. Приточная вентиляция с подмесом свежего воздуха (рекуперация).</b> В специализированных сериях (например, Hisense Fresh Master / Air Sensation) организован забор, очистка и подогрев уличного воздуха — полноценная вентиляция без сквозняков и открытых окон.</p>"
+  },
+  {
+    title: "Подробный расчет выгоды: каркасный дом 100 м² в Вологодской области",
+    body: "<p>Разберем реальный пример: типовой каркасный дом <b>100 м²</b> (1,5 этажа, фундамент — винтовые сваи, утепление <b>150 мм</b> базальтовой ваты, двухкамерные стеклопакеты) в районе Череповца или Вологды при сельском тарифе <b>5,67 ₽/кВт·ч</b>.</p><br><h4>1. Расчет пиковых теплопотерь по ограждающим конструкциям (при −30 °C на улице и +22 °C внутри, ΔT = 52 °C):</h4><ul style='margin:10px 0 10px 20px'><li><b>Стены (~130 м², R₀ ≈ 3,4):</b> ~1 990 Вт</li><li><b>Кровля / мансарда (~75 м², R₀ ≈ 3,6):</b> ~1 080 Вт</li><li><b>Пол над сваями (~65 м², R₀ ≈ 3,6):</b> ~940 Вт</li><li><b>Окна и входная дверь (~18 м², R₀ ≈ 0,65):</b> ~1 440 Вт</li><li><b>Вентиляция и инфильтрация (после проверки аэродверью):</b> ~1 050 Вт</li></ul><p><b>Итого пиковые теплопотери в −30 °C:</b> ~6,5 кВт (65 Вт/м²).</p><br><h4>2. Затраты за отопительный сезон (по СП «Строительная климатология» для Вологды: 229 суток, средняя температура −3,8 °C):</h4><ul style='margin:10px 0 10px 20px'><li><b>Потребность дома в тепле за весь сезон:</b> ~17 300 кВт·ч.</li><li><b>Обычный электрокотел или конвекторы (КПД ~100%):</b> 17 300 кВт·ч × 5,67 ₽ = <b>98 091 ₽ за зиму</b>.</li><li><b>Инверторный тепловой насос до −30 °C (сезонный SCOP ~3,1):</b> 5 580 кВт·ч × 5,67 ₽ = <b>31 638 ₽ за зиму</b> (плюс догрев печью или конвекторами в редкие пики ниже −25 °C на ~3 500 ₽).</li></ul><br><p><b>Чистая экономия за одну зиму: более 62 000 ₽.</b> При стоимости оборудования с монтажом около 125–145 тыс. ₽ система полностью окупается за <b>2 отопительных сезона</b>, а дальше работает в чистый плюс.</p>"
+  },
+  {
+    title: "Негласный рейтинг заводов-производителей: кто на самом деле делает кондиционеры",
+    body: "<p>На российском рынке продаются десятки «брендов» кондиционеров и тепловых насосов, но <b>в России бытовые сплит-системы не производятся вообще</b> («шах и мат» красивым легендам про отечественную или европейскую сборку). Почти 95% всей мировой климатической техники выпускается на <b>6–7 крупнейших OEM-заводах Китая</b>.</p><br><h4>Негласный инженерный рейтинг заводов-производителей:</h4><p><b>1. GREE (Чжухай).</b> Мировой лидер №1 в климатической технике. Собственные компрессоры Landa, тяжелые медные теплообменники, эталонные двухступенчатые тепловые насосы с EVI (на платформе Gree Amber выпускаются <i>FUNAI ONSEN, Electrolux Viking 2.0, Royal Thermo Fenix, Cooper&Hunter Supreme</i>).</p><p><b>2. Midea (Фошань).</b> Второй мировой гигант с собственной линейкой компрессоров GMCC (совместное предприятие с Toshiba). Очень надежная электроника и отличное соотношение цены и веса блока (на заводе Midea собираются <i>MDV, Ballu Ice Peak, Royal Clima Felicita</i>).</p><p><b>3. Haier и Hisense.</b> Мощные промышленные корпорации с сильными инженерными центрами. Отличаются тихими внутренними блоками и продвинутыми сериями с приточной вентиляцией.</p><p><b>4. TCL и AUX.</b> Крупные заводы второго эшелона — в старших инверторных сериях с ЭРВ (например, <i>Thaicon SensAIR</i> на заводе TCL) дают отличные характеристики за разумные деньги, но в бюджетных линейках иногда экономят на весе теплообменника или качестве пластика. Но порой это отсутсвие платы за бренд.</p><br><p><b>Главный совет от меня:</b> смотрите не на красивую наклейку бренда на лицевой панели, а на <b>завод-изготовитель, наличие ЭРВ и реальный вес/размер наружного блока</b>.</p>"
+  },
+  {
+    title: "Компрессор — сердце теплового насоса: чем инвертор лучше On/Off и какие марки внутри",
+    body: "<p>Компрессор — самый дорогой и нагруженный узел любого теплового насоса, от которого зависит, выживет ли система в вологодские морозы −25…−30 °C.</p><br><h4>Почему в мороз работает только Full DC-инвертор (и никогда On/Off):</h4><ul style='margin:10px 0 10px 20px'><li><b>Обычный кондиционер (On/Off):</b> работает на фиксированных оборотах — включился на 100%, нагрел, выключился. В мороз при запуске густого холодного масла происходит масляное голодание и гидроудар, а капиллярная трубка не справляется с перепадом давления.</li><li><b>Инверторный тепловой насос (Full DC Inverter):</b> плавно регулирует частоту вращения компрессора и вентилятора от 15% до 120%. В морозы он не выключается, поддерживая стабильную температуру масла, а в паре с <b>ЭРВ (электронным расширительным вентилем)</b> точно дозирует подачу фреона. В топ-моделях стоит <b>двухступенчатый компрессор с впрыском EVI</b>, который сохраняет 100% тепловой мощности даже при −30 °C на улице.</li></ul><br><h4>Какие бренды компрессоров стоят внутри надежных тепловых насосов:</h4><ul style='margin:10px 0 10px 20px'><li><b>Gree (Landa)</b> — фирменные двухступенчатые роторные компрессоры в флагманских тепловых насосах до −30 °C.</li><li><b>GMCC (Toshiba-Midea)</b> — самый массовый и выносливый компрессор в мире (устанавливается в Midea, MDV, Ballu, Royal Clima и десятках других брендов).</li><li><b>Sanyo / Panasonic и Highly (Hitachi)</b> — высокоресурсные японские разработки, применяемые в старших сериях Hisense, TCL и полупромышленных системах.</li><li><b>Mitsubishi Electric</b> — эталон надежности в премиум-сегменте (серия Zubadan).</li></ul>"
+  },
+  {
+    title: "Реальная зима в Вологде и Череповце: сколько дней на самом деле бывают морозы до −30 °C",
+    body: "<p>Главный вопрос, который задает каждый владелец дома в Вологодской области: <i>«В паспорте теплового насоса написано обогрев до −30 °C, а что делать, если ударит ниже?»</i>. Чтобы не гадать, я поднял фактический архив метеостанций Вологды и Череповца за зиму 2025–2026 гг. и сверил его с действующим нормативом <b>СП 131.13330.2025 «Строительная климатология»</b>.</p><br><h4>1. Что говорит инженерный норматив (СП 131.13330.2025 для Вологды):</h4><ul style='margin:10px 0 10px 20px'><li><b>Температура наиболее холодной пятидневки (обеспеченностью 0,92):</b> −32 °C. Важно понимать: это исторический расчетный параметр для проектирования толщины стен и запаса котла, чтобы система не разморозилась в самую суровую пятидневку раз в 10–15 лет.</li><li><b>Продолжительность всего отопительного периода (≤ +8 °C):</b> 224 суток со средней температурой <b>−3,5 °C</b>.</li><li><b>Период с устойчивым минусом (≤ 0 °C):</b> 154 суток со средней температурой <b>−7,0 °C</b>.</li></ul><br><h4>2. Фактическая погода за 90 календарных дней зимы 2025–2026 (декабрь – февраль):</h4><p><b>По метеостанции Вологда:</b></p><ul style='margin:8px 0 12px 20px'><li>Дней с отрицательной дневной температурой — <b>70 из 90</b> (ночей с минусом — 84).</li><li>Дней, когда мороз ниже −20 °C держался даже днем — <b>всего 1 день за всю зиму</b> (31 января: −20 °C днем и −32 °C ночью).</li><li>Ночей с температурой −20 °C и ниже — <b>24 ночи</b>, причем днем в эти же сутки воздух прогревался до <b>−8…−15 °C</b>.</li><li>Ночей с морозом <b>−25 °C и ниже — всего 8</b>, а <b>−30 °C и ниже — всего 3 ночи за всю зиму</b>.</li><li>Средняя дневная температура за всю зиму составила <b>−6,7 °C</b>, среднесуточная — <b>−10,0 °C</b>.</li></ul><p><b>По метеостанции Череповец:</b></p><ul style='margin:8px 0 12px 20px'><li>Дней с отрицательной дневной температурой — <b>67 из 90</b> (ночей с минусом — 81).</li><li>Дней, когда мороз ниже −20 °C держался днем — <b>0 дней за всю зиму</b> (ни одного!).</li><li>Ночей с морозом <b>−25 °C и ниже — всего 6</b>, а <b>−30 °C и ниже — всего 2 ночи за всю зиму</b> (16 и 18 февраля).</li><li>Средняя дневная температура за всю зиму составила <b>−6,2 °C</b>, среднесуточная — <b>−9,4 °C</b>.</li></ul><br><h4>Главный инженерный вывод:</h4><p>Морозы ниже −25…−30 °C в нашем регионе — это не «месяцы лютой стужи», а <b>2–3 ночных пика по 4–5 часов под утро</b> за весь год. В остальные 95–97% отопительного сезона (включая весну, осень и дневные часы зимы при −3…−15 °C) инверторный тепловой насос работает в самом экономичном режиме с высоким COP и закрывает практически весь отопительный сезон, а в те самые 2–3 морозные ночи ему при необходимости помогает печь, электрокотел или электрический конвектор.</p>"
+  },
+  {
+    title: "Что такое BTU (9000, 12000, 18000, 24000) и сколько это квадратных метров и киловатт",
+    body: "<p>В названиях всех сплит-систем и тепловых насосов встречаются цифры <b>09, 12, 18, 24</b> (или в обиходе «девятка», «двенашка», «восемнашка»). Это обозначение холодопроизводительности в <b>BTU (British Thermal Unit — британская тепловая единица)</b>, округленной в тысячах.</p><br><h4>Как перевести BTU в привычные киловатты и квадратные метры:</h4><p><b>1000 BTU ≈ 0,293 кВт</b> (для грубой прикидки в голове удобно делить цифру в тысячах на 3,4). При этом у инверторного теплового насоса мощность на <b>обогрев</b> в номинале обычно на 10–15% выше мощности на охлаждение:</p><ul style='margin:10px 0 12px 20px'><li><b>09 BTU (9 000 BTU):</b> ~2,5–2,7 кВт холода / <b>~2,8–3,2 кВт тепла</b>. Условно на помещение <b>20–27 м²</b> (одна комната, небольшая дача, бытовка или ПВЗ).</li><li><b>12 BTU (12 000 BTU):</b> ~3,5 кВт холода / <b>~3,8–4,2 кВт тепла</b>. Условно на <b>30–37 м²</b> (студия, небольшой домик, баня, гаражный бокс).</li><li><b>18 BTU (18 000 BTU):</b> ~5,0–5,3 кВт холода / <b>~5,5–5,8 кВт тепла</b> (в пике до 7–9 кВт у флагманов). Условно на <b>45–60 м²</b> — самый популярный типоразмер для первого этажа загородного дома или гостиной-кухни.</li><li><b>24 BTU (24 000 BTU):</b> ~7,0 кВт холода / <b>~7,5–8,0 кВт тепла</b>. Условно на <b>65–85 м²</b> (большой открытый зал, магазин, склад, автосервис или целый этаж).</li></ul><br><h4>Почему «1 кВт на 10 м²» — это грубый миф для отопления:</h4><p>Классическая табличка «12-й блок = 35 м², 18-й блок = 50 м²» придумана для <b>летнего охлаждения</b> городской квартиры, где за окном +30 °C, а внутри нужно +23 °C (разница всего 7 градусов).</p><p>Зимой в Вологодской области разница температур достигает <b>45–52 градусов</b> (+22 °C внутри и −25…−30 °C на улице), а с ростом мороза производительность любого теплового насоса снижается. Поэтому для отопления мощность подбирается <b>не по квадратным метрам, а по реальным теплопотерям дома</b> (толщине утеплителя в стенах, кровле и полу, площади окон и герметичности контура) с запасом под зимний режим.</p>"
+  }
+];
+
+function openArt(idx){
+  document.getElementById('artTitle').innerText = articles[idx].title;
+  document.getElementById('artBody').innerHTML = articles[idx].body;
+  document.getElementById('artModal').style.display = 'block';
+}
+function closeArt(){
+  document.getElementById('artModal').style.display = 'none';
+}
+function sendMail(nId, pId, dId){
+  var n = document.getElementById(nId).value || 'Не указано';
+  var p = document.getElementById(pId).value || 'Не указано';
+  var d = document.getElementById(dId).value || 'Не указано';
+  var subj = encodeURIComponent('Заявка с сайта klimat35.ru от ' + n);
+  var body = encodeURIComponent('Имя и район: ' + n + '\nТелефон: ' + p + '\nЗадача и дом: ' + d);
+  window.location.href = 'mailto:gazanet35@ya.ru?subject=' + subj + '&body=' + body;
+}
+</script>
+<!-- КНОПКА НАВЕРХ -->
+<a href="#" id="toTopBtn" title="Наверх" style="display:none; position:fixed; bottom:24px; right:24px; width:48px; height:48px; background:#1b5e4c; color:#fff; border-radius:50%; text-align:center; line-height:46px; font-size:24px; font-weight:bold; text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,0.25); z-index:999;">↑</a>
+<script>
+  window.addEventListener('scroll', function() {
+    document.getElementById('toTopBtn').style.display = (window.scrollY > 400) ? 'block' : 'none';
+  });
+</script>
+<script>
+function calcHP() {
+  const area = parseFloat(document.getElementById('cArea').value);
+  const wPerSqm = parseFloat(document.getElementById('cInsul').value);
+  const backupFactor = parseFloat(document.getElementById('cBackup').value);
+  const tariff = 5.67;
+
+  const peakKw = (area * wPerSqm) / 1000;
+  const reqHpKw = peakKw * backupFactor * 1.20;
+
+  let btuText = '';
+  let modelText = '';
+  if (reqHpKw <= 3.1) {
+    btuText = '12 BTU (~3,8 кВт)';
+    modelText = '12 BTU (1 блок, тепло 3,8–4,2 кВт) — под заказ';
+  } else if (reqHpKw <= 5.4) {
+    btuText = '18 BTU (~5,5 кВт)';
+    if (area >= 80) {
+      modelText = '18 BTU (1 блок — для открытой планировки) или 2 отдельных блока (9+9 / 9+12 BTU) / мульти-сплит';
+    } else {
+      modelText = '18 BTU (1 блок, тепло до 5,5–5,8 кВт)';
+    }
+  } else if (reqHpKw <= 7.0) {
+    btuText = '24 BTU / 2×12 BTU';
+    modelText = '2 отдельных блока по 12 BTU (надежнее и теплее) или 1 блок 24 BTU';
+  } else {
+    btuText = '2×18 BTU / Мульти';
+    modelText = '2 отдельных блока по 18 BTU (максимальный запас) или мульти-сплит на 2–3 комнаты';
+  }
+
+  const seasonHeatKwh = Math.round(peakKw * 5040 * 0.51);
+  const seasonalScop = (backupFactor < 1.0) ? 3.2 : 2.95;
+  const hpElKwh = Math.round(seasonHeatKwh / seasonalScop);
+
+  const elRub = Math.round(seasonHeatKwh * tariff);
+  const hpRub = Math.round(hpElKwh * tariff);
+  const saveRub = elRub - hpRub;
+  const saveKwh = seasonHeatKwh - hpElKwh;
+  const ratio = (elRub / hpRub).toFixed(1).replace('.', ',');
+
+  const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+  document.getElementById('resPeak').textContent = '~ ' + peakKw.toFixed(1) + ' кВт';
+  document.getElementById('resSeasonHeat').textContent = fmt(seasonHeatKwh) + ' кВт·ч';
+  document.getElementById('resPower').textContent = reqHpKw.toFixed(1) + ' кВт';
+  document.getElementById('resBtu').textContent = btuText;
+  document.getElementById('resModel').textContent = modelText;
+
+  document.getElementById('resElCost').textContent = fmt(elRub) + ' ₽';
+  document.getElementById('resElKwh').textContent = 'сожрет ' + fmt(seasonHeatKwh) + ' кВт·ч';
+  document.getElementById('resHpCost').textContent = fmt(hpRub) + ' ₽';
+  document.getElementById('resHpKwh').textContent = 'израсходует ' + fmt(hpElKwh) + ' кВт·ч';
+  document.getElementById('resSaveRub').textContent = '+ ' + fmt(saveRub) + ' ₽';
+  document.getElementById('resSaveKwh').textContent = 'в ' + ratio + ' раза дешевле (' + fmt(saveKwh) + ' кВт·ч)';
+}
+
+function sendCalcToForm() {
+  const area = document.getElementById('cArea').options[document.getElementById('cArea').selectedIndex].text;
+  const insul = document.getElementById('cInsul').options[document.getElementById('cInsul').selectedIndex].text;
+  const model = document.getElementById('resModel').textContent;
+  const botDet = document.getElementById('botDet');
+  const botForm = document.getElementById('bottomOrderForm');
+  if (botDet) {
+    botDet.value = `${area}, утепление ${insul} (${model})`;
+  }
+  if (botForm) {
+    botForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+calcHP();
+</script>
+<div id="docModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,30,.85); z-index:2100; padding:20px; overflow-y:auto; text-align:center;" onclick="if(event.target===this)closeDoc()">
+  <div style="max-width:860px; margin:20px auto; background:#fff; border-radius:14px; padding:20px; position:relative; box-shadow:0 20px 50px rgba(0,0,0,.4);">
+    <button onclick="closeDoc()" style="position:absolute; top:12px; right:14px; border:none; background:#e8eef3; width:36px; height:36px; border-radius:50%; font-size:20px; cursor:pointer;">×</button>
+    <h3 id="docTitle" style="color:var(--dark); margin-bottom:14px; padding-right:36px;"></h3>
+    <img id="docFullImg" src="" alt="" style="max-width:100%; max-height:80vh; border-radius:8px; object-fit:contain;">
+  </div>
+</div>
+<script>
+function openDoc(src, title) {
+  document.getElementById('docFullImg').src = src;
+  document.getElementById('docTitle').innerText = title;
+  document.getElementById('docModal').style.display = 'block';
+}
+function closeDoc() {
+  document.getElementById('docModal').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
