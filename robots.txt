@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /index_old.html
 
-Sitemap: https://klimat35.ru /sitemap.xml
+Sitemap: https://klimat35.ru/sitemap.xml
