@@ -994,19 +994,19 @@ function calcHP() {
   const reqHpKw = peakKw * backupFactor * 1.20;
 
   let btuText = '', modelText = '';
-  if (reqHpKw <= 2.8) {
+  if (reqHpKw <= 2.2) {
     btuText = '09 BTU (~2,8 кВт)';
-    modelText = '1 блок 09 BTU (оптимально для комнаты, гаража, дачи или ПВЗ)';
-  } else if (reqHpKw <= 3.8) {
+    modelText = '1 блок 09 BTU (оптимально для комнаты, гаража, дачи до 25–30 м² или ПВЗ)';
+  } else if (reqHpKw <= 3.5) {
     btuText = '12 BTU (~3,8 кВт)';
-    modelText = '1 блок 12 BTU (самый популярный типоразмер для дачи или 1-этажного дома)';
-  } else if (reqHpKw <= 5.5) {
+    modelText = '1 блок 12 BTU (надёжный запас на морозы — самый популярный вариант для дома и дачи)';
+  } else if (reqHpKw <= 5.2) {
     btuText = '18 BTU (или 2 × 09 BTU)';
     modelText = '1 мощный блок 18 BTU (~5,4 кВт) для студии или 2 блока по 09 BTU по комнатам';
-  } else if (reqHpKw <= 7.8) {
+  } else if (reqHpKw <= 7.5) {
     btuText = '24 BTU (или 2 × 12 BTU)';
     modelText = '1 блок 24 BTU (~7,2 кВт) для открытой планировки или 2 блока по 12 BTU (тише и равномернее)';
-  } else if (reqHpKw <= 11.0) {
+  } else if (reqHpKw <= 10.5) {
     btuText = '2 × 18 BTU / Мульти-сплит';
     modelText = '2 отдельных блока по 18 BTU или мульти-сплит на 2–3 комнаты';
   } else {
