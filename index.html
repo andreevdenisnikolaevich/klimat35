@@ -298,20 +298,24 @@ footer { background: #131d26; color: #8fa1b3; padding: 22px 0; font-size: 13px; 
 
         <div class="hero-targets">
           <div class="hero-target-item" onclick="openHeroScenario(0)" style="cursor:pointer; border-color:rgba(110,231,183,0.45);">
-            <div class="hero-target-title">🏡 Дачи и дома в СНТ (лимит 5 кВт, 1 фаза) →</div>
+            <div class="hero-target-title">🏡 Дачи и дома в СНТ (лимит 5 кВт, 1 фаза)</div>
             <div class="hero-target-desc">Потребляет всего 1,2–1,5 кВт вместо 5–6 кВт у электрокотла. Управление со смартфона из города.</div>
+            <div style="margin-top:6px; font-size:12px; font-weight:700; color:#6ee7b7;">Прочитать подробнее →</div>
           </div>
           <div class="hero-target-item" onclick="openHeroScenario(1)" style="cursor:pointer; border-color:rgba(110,231,183,0.45);">
-            <div class="hero-target-title">🏠 Коттеджи ПМЖ без газа (50–150+ м²) →</div>
-            <div class="hero-target-desc">Работа в паре с котлом или печью до −30 °C. Экономия на счетах за свет до 2,5–3 раз.</div>
+            <div class="hero-target-title">🏠 Коттеджи ПМЖ без газа (50–150+ м²)</div>
+            <div class="hero-target-desc">Работа в паре с котлом или печью до −35 °C.<br>Экономия на счетах за свет до 2,5–3 раз.</div>
+            <div style="margin-top:6px; font-size:12px; font-weight:700; color:#6ee7b7;">Прочитать подробнее →</div>
           </div>
           <div class="hero-target-item" onclick="openHeroScenario(2)" style="cursor:pointer; border-color:rgba(110,231,183,0.45);">
-            <div class="hero-target-title">🏪 Бани, беседки, гостевые домики и гаражные боксы →</div>
+            <div class="hero-target-title">🏪 Бани, беседки, гостевые домики и гаражные боксы</div>
             <div class="hero-target-desc">Мощный поток тепла сразу после включения без котла, труб и антифриза. Летом охлаждает как кондиционер.</div>
+            <div style="margin-top:6px; font-size:12px; font-weight:700; color:#6ee7b7;">Прочитать подробнее →</div>
           </div>
           <div class="hero-target-item" onclick="openHeroScenario(3)" style="cursor:pointer; border-color:rgba(110,231,183,0.45);">
-            <div class="hero-target-title">🏢 ПВЗ, магазины, мини-производства, офисы, мастерские, склады,  автосервисы →</div>
+            <div class="hero-target-title">🏢 ПВЗ, магазины, мини-производства, офисы, мастерские, склады, автосервисы</div>
             <div class="hero-target-desc">Особенно выгодно при коммерческом тарифе для юрлиц. Установка за пару часов без труб — при переезде блок легко забрать с собой.</div>
+            <div style="margin-top:6px; font-size:12px; font-weight:700; color:#6ee7b7;">Прочитать подробнее →</div>
           </div>
         </div>
 
@@ -323,7 +327,23 @@ footer { background: #131d26; color: #8fa1b3; padding: 22px 0; font-size: 13px; 
 
 
         <div class="f-group">
+          <label for="cCity">Регион / Город (климат СП 131.13330 и сельский тариф):</label>
+          <select id="cCity" onchange="calcHP()">
+            <option value="vologda" selected>Вологда / Череповец (зима до −32 °C, тариф 5,67 ₽)</option>
+            <option value="sochi">Сочи / Геленджик / Туапсе (зима до −5 °C, тариф 4,95 ₽)</option>
+            <option value="krasnodar">Краснодар / Крым (зима до −12 °C, тариф 4,95 ₽)</option>
+            <option value="rostov">Ростов-на-Дону / Ставрополь (зима до −18 °C, тариф 4,75 ₽)</option>
+            <option value="msk">Москва / Московская обл. (зима до −26 °C, тариф 6,15 ₽)</option>
+            <option value="spb">Санкт-Петербург / ЛО (зима до −26 °C, тариф 4,90 ₽)</option>
+            <option value="ekb">Екатеринбург / Сыктывкар (зима до −35 °C, тариф 4,55 ₽)</option>
+            <option value="nsk">Новосибирск / Иркутск (зима до −36 °C, тариф 3,20 ₽)</option>
+            <option value="khv">Хабаровск / Дальний Восток (зима до −31 °C, тариф 4,55 ₽)</option>
+          </select>
+        </div>
+
+        <div class="f-group">
           <label for="cArea">Площадь дома / помещения:</label>
+
           <select id="cArea" onchange="calcHP()">
             <option value="20">20 м² (гараж / беседка / ПВЗ)</option>
             <option value="30">30 м² (дача / баня / ПВЗ)</option>
@@ -363,17 +383,19 @@ footer { background: #131d26; color: #8fa1b3; padding: 22px 0; font-size: 13px; 
           </select>
         </div>
 
-          <div class="calc-grid-3">
+        <div class="calc-grid-3">
           <div class="calc-card">
             <div class="calc-card-top">Пиковые теплопотери дома</div>
+
             <div class="calc-card-val" id="resPeak">~ 4.9 кВт</div>
-            <div class="calc-card-bot">в час при −32 °C (СП 131.13330 Вологда)</div>
+            <div class="calc-card-bot" id="resPeakNote">в час при −32 °C (СП 131.13330 Вологда)</div>
           </div>
           <div class="calc-card">
             <div class="calc-card-top">Потребность в тепле за зиму</div>
             <div class="calc-card-val" id="resSeasonHeat">12 595 кВт·ч</div>
-            <div class="calc-card-bot">за отопительный сезон (7 мес.)</div>
+            <div class="calc-card-bot" id="resSeasonNote">за отопительный сезон (7,5 мес.)</div>
           </div>
+
           <div class="calc-card">
             <div class="calc-card-top">Нужная мощность ТН</div>
             <div class="calc-card-val" id="resPower">4.7 кВт</div>
@@ -387,7 +409,7 @@ footer { background: #131d26; color: #8fa1b3; padding: 22px 0; font-size: 13px; 
           <div class="rec-model-val" id="resModel">18 BTU (1 блок, тепло до 5,5–5,8 кВт)</div>
         </div>
 
-        <div class="calc-sec-title">2. Сравнение затрат за отопительный сезон (сельский тариф — 5,67 ₽/кВт·ч):</div>
+        <div class="calc-sec-title" id="resTariffTitle">2. Сравнение затрат за отопительный сезон (сельский тариф — 5,67 ₽/кВт·ч):</div>
         <div class="calc-grid-3">
           <div class="calc-card">
             <div class="calc-card-top">Обычный электрокотел/электрообогреватель</div>
@@ -1085,14 +1107,19 @@ function openHeroScenario(idx) {
   document.getElementById('artBody').innerHTML = heroScenarios[idx].body + "<div style='margin-top:20px;padding-top:16px;border-top:1px solid #d3dee6;text-align:center;'><button type='button' class='btn btn-primary' onclick=\"closeArt();document.getElementById('bottomOrderForm').scrollIntoView({behavior:'smooth',block:'center'});\">Рассчитать вариант для моего объекта →</button></div>";
   document.getElementById('artModal').style.display = 'block';
 }
-
 function openCalcInfo(){
   document.getElementById('artTitle').innerText = 'Как пользоваться калькулятором (важная информация)';
-  document.getElementById('artBody').innerHTML = '<p><b>1. Расчёт по нормативу СП 50.13330:</b> калькулятор моделирует эталонный каркасный дом с однородными стенами. Погрешности укладки утеплителя, щели (инфильтрация), панорамные окна, высокие потолки и второй свет увеличивают реальные теплопотери и требуют ручного расчёта.</p><br><p><b>2. Запас прочности:</b> если дом построен качественно и проверен аэродверью/тепловизором без дефектов, подобранная мощность может оказаться завышена (СП закладывает перестраховку на холодную пятидневку). Рекомендую пройти инструментальное обследование.</p><br><p><b>3. Почему нельзя подбирать ТН по маркетинговым названиям «на/до 35 м²»:</b> маркировка «на/до 25 / 35 / 50 м²» рассчитана на <b>летнее охлаждение</b> (на улице +30 °C, дома +18 °C — разница всего 12 °C). Зимой при −30 °C на улице и +20 °C дома перепад достигает <b>50 °C</b>, а теплоотдача любого теплового насоса в мороз снижается — поэтому мощность подбирается только по теплопотерям здания.</p> <br><p><b>4. Запас на мороз и разморозку (оттайку):</b> паспортная мощность теплового насоса измеряется при +7 °C на улице. В −25…−30 °C реальная теплоотдача снижается на 15–25% (меньше всего у флагманов с 2-ступенчатым компрессором EVI), плюс время уходит на оттайку наружного блока. Калькулятор автоматически закладывает этот запас при подборе типоразмера.</p><div style="margin-top:18px;text-align:center;"><button type="button" class="btn btn-primary" onclick="closeArt()">Понятно, закрыть</button></div>';
+  document.getElementById('artBody').innerHTML = '<p><b>1. Расчёт по нормативу СП 50.13330:</b> калькулятор моделирует эталонный каркасный дом с однородными стенами. Погрешности укладки утеплителя, щели (инфильтрация), панорамные окна, высокие потолки и второй свет увеличивают реальные теплопотери и требуют ручного расчёта.</p><br><p><b>2. Запас прочности:</b> если дом построен качественно и проверен аэродверью/тепловизором без дефектов, подобранная мощность может оказаться завышена (СП закладывает перестраховку на холодную пятидневку). Рекомендую пройти инструментальное обследование.</p><br><p><b>3. Почему нельзя подбирать ТН по маркетинговым названиям «на/до 35 м²»:</b> маркировка «на/до 25 / 35 / 50 м²» рассчитана на <b>летнее охлаждение</b> (на улице +30 °C, дома +18 °C — разница всего 12 °C). Зимой при −30 °C на улице и +20 °C дома перепад достигает <b>50 °C</b>, а теплоотдача любого теплового насоса в мороз снижается — поэтому мощность подбирается только по теплопотерям здания.</p><br><p><b>4. Запас на мороз и разморозку (оттайку):</b> паспортная мощность теплового насоса измеряется при +7 °C на улице. В −25…−30 °C реальная теплоотдача снижается на 15–25% (меньше всего у флагманов с 2-ступенчатым компрессором EVI), плюс время уходит на оттайку наружного блока. Калькулятор автоматически закладывает этот запас при подборе типоразмера.</p><br><p><b>5. Нюансы расчёта для других регионов России:</b> при выборе города программа автоматически подставляет расчётную температуру холодной пятидневки и длительность отопительного сезона по <b>СП 131.13330 «Строительная климатология»</b>, средний одноставочный <b>сельский тариф</b> на электроэнергию для этого региона, а также меняет класс рекомендуемого оборудования (для мягких южных зим достаточно сезонного инвертора до −15…−20 °C, а для Урала и Сибири закладываются флагманы с впрыском EVI до −35 °C). Если в вашем населённом пункте действует городской или коммерческий тариф, итоговая выгода будет пропорционально выше.</p><br><p style="background:#f3f6f8;padding:10px 12px;border-radius:8px;font-size:13.5px;color:#586978;"><i>Калькулятор постоянно совершенствуется. Если вы заметили неточность или ошибку в расчётах для вашего региона — пожалуйста, <a href="#contacts" onclick="closeArt()" style="color:#1b5e4c;font-weight:700;text-decoration:underline;">напишите мне</a>, и я оперативно проверю и поправлю формулу.</i></p><div style="margin-top:18px;text-align:center;"><button type="button" class="btn btn-primary" onclick="closeArt()">Понятно, закрыть</button></div>';
   document.getElementById('artModal').style.display = 'block';
 }
 
-function sendMail(nId, pId, dId){
+function openCoolInfo(){
+  document.getElementById('artTitle').innerText = 'Почему для южных регионов важен отдельный расчёт на охлаждение';
+  document.getElementById('artBody').innerHTML = '<p>Калькулятор рассчитывает <b>только зимние теплопотери</b> и мощность оборудования для <b>отопления</b>.</p><br><p>В южных регионах (Сочи, Геленджик, Краснодарский край, Крым, Ростовская область) зима мягкая (−5…−18 °C), поэтому для обогрева дома 50 м² достаточно блока 09–12 BTU.</p><br><p>Однако <b>летом</b> на юге жара достигает +35…+38 °C плюс добавляются высокие теплопритоки от солнца через окна и крышу. Если вы планируете использовать систему и как кондиционер в июле–августе, подбирать мощность нужно <b>по летнему охлаждению</b> (обычно ~1 кВт холода на 8–10 м², то есть на 50 м² потребуется 18 BTU).</p><div style="margin-top:18px;text-align:center;"><button type="button" class="btn btn-primary" onclick="closeArt()">Понятно, закрыть</button></div>';
+  document.getElementById('artModal').style.display = 'block';
+}
+
+  function sendMail(nId, pId, dId){
   var n = document.getElementById(nId).value || 'Не указано';
   var p = document.getElementById(pId).value || 'Не указано';
   var d = document.getElementById(dId).value || 'Не указано';
@@ -1109,41 +1136,62 @@ function sendMail(nId, pId, dId){
   });
 </script>
 <script>
+const cityData = {
+  vologda:   { name: 'Вологда', t5: -32, hours: 5544, load: 0.465, tariff: 5.67, months: '7,5 мес.', scopBase: 3.1, series: 'серия до −25…−30 °C с ЭРВ' },
+  sochi:     { name: 'Сочи / Геленджик', t5: -5, hours: 3120, load: 0.56, tariff: 4.95, months: '4,3 мес.', scopBase: 4.3, series: 'сезонный инвертор до −15 °C' },
+  krasnodar: { name: 'Краснодар / Крым', t5: -12, hours: 3600, load: 0.54, tariff: 4.95, months: '5 мес.', scopBase: 4.0, series: 'инвертор до −15 °C' },
+  rostov:    { name: 'Ростов-на-Дону', t5: -18, hours: 4100, load: 0.51, tariff: 4.75, months: '5,7 мес.', scopBase: 3.7, series: 'инвертор до −20 °C' },
+  msk:       { name: 'Москва', t5: -26, hours: 4920, load: 0.48, tariff: 6.15, months: '6,8 мес.', scopBase: 3.4, series: 'серия до −25…−30 °C с ЭРВ' },
+  spb:       { name: 'Санкт-Петербург', t5: -26, hours: 5112, load: 0.46, tariff: 4.90, months: '7,1 мес.', scopBase: 3.4, series: 'серия до −25…−30 °C с ЭРВ' },
+  ekb:       { name: 'Екатеринбург / Сыктывкар', t5: -35, hours: 5520, load: 0.46, tariff: 4.55, months: '7,6 мес.', scopBase: 3.0, series: 'флагман EVI до −30…−35 °C' },
+  nsk:       { name: 'Новосибирск / Иркутск', t5: -36, hours: 5450, load: 0.48, tariff: 3.20, months: '7,5 мес.', scopBase: 2.95, series: 'флагман EVI до −30…−35 °C' },
+  khv:       { name: 'Хабаровск', t5: -31, hours: 4896, load: 0.54, tariff: 4.55, months: '6,8 мес.', scopBase: 3.05, series: 'серия до −25…−30 °C с ЭРВ' }
+};
+
 function calcHP() {
+  const cKey = document.getElementById('cCity').value;
+  const c = cityData[cKey] || cityData.vologda;
   const area = parseFloat(document.getElementById('cArea').value);
   const wPerSqm = parseFloat(document.getElementById('cInsul').value);
   const backupFactor = parseFloat(document.getElementById('cBackup').value);
-  const tariff = 5.67;
+  const tariff = c.tariff;
 
-  const peakKw = (area * wPerSqm) / 1000;
-  const reqHpKw = peakKw * backupFactor * 1.20;
+  const dtRatio = (20 - c.t5) / 52;
+  const peakKw = (area * wPerSqm * dtRatio) / 1000;
+  const frostMargin = c.t5 >= -15 ? 1.08 : 1.20;
+  const reqHpKw = peakKw * backupFactor * frostMargin;
 
-  let modelText = 'Система «Воздух–Вода» (тёплые полы) или 3 блока по индивидуальному расчёту в зависимоси от планировки';
-  if (reqHpKw <= 2.85) modelText = '1 блок 09 BTU (~3,0 кВт)';
-  else if (reqHpKw <= 3.7) modelText = '1 блок 12 BTU (~3,8–4,0 кВт)';
-  else if (reqHpKw <= 5.4) modelText = '1 блок 18 BTU (~5,6 кВт) или 2 блока по 09 BTU (~5,8 кВт)';
-  else if (reqHpKw <= 7.4) modelText = '1 блок 24 BTU (~7,5 кВт) или 2 блока по 12 BTU (~7,8 кВт)';
-  else if (reqHpKw <= 8.3) modelText = 'Связка 18 + 09 BTU (~8,6 кВт) или 3 блока по 09 BTU (~8,7 кВт)';
-  else if (reqHpKw <= 8.9) modelText = 'Связка 18 + 12 BTU (~9,5 кВт) или мульти-сплит на 2–3 комнаты';
-  else if (reqHpKw <= 9.9) modelText = 'Связка 24 + 09 BTU (~10,5 кВт) или мульти-сплит на 2–3 комнаты';
-  else if (reqHpKw <= 11.0) modelText = '2 блока по 18 BTU (~11,2 кВт) или мульти-сплит на 3–4 комнаты';
-  else if (reqHpKw <= 13.0) modelText = 'Связка 24 + 18 BTU (~13,1 кВт) или мульти-сплит на 3–4 комнаты';
-  else if (reqHpKw <= 15.0) modelText = '2 блока по 24 BTU (~15,0 кВт) или система «Воздух–Вода»';
+  let btuText = 'Система «Воздух–Вода» или 3 блока по индивидуальному расчёту';
+  if (reqHpKw <= 2.2) btuText = '1 блок 07 BTU (~2,2–2,4 кВт)';
+  else if (reqHpKw <= 2.9) btuText = '1 блок 09 BTU (~3,0 кВт)';
+  else if (reqHpKw <= 3.8) btuText = '1 блок 12 BTU (~3,8–4,0 кВт)';
+  else if (reqHpKw <= 5.5) btuText = '1 блок 18 BTU (~5,6 кВт) или 2 блока по 09 BTU';
+  else if (reqHpKw <= 7.5) btuText = '1 блок 24 BTU (~7,5 кВт) или 2 блока по 12 BTU';
+  else if (reqHpKw <= 8.5) btuText = 'Связка 18 + 09 BTU (~8,6 кВт) или 3 блока по 09 BTU';
+  else if (reqHpKw <= 9.2) btuText = 'Связка 18 + 12 BTU (~9,5 кВт) или мульти-сплит на 2–3 комнаты';
+  else if (reqHpKw <= 10.2) btuText = 'Связка 24 + 09 BTU (~10,5 кВт) или мульти-сплит на 2–3 комнаты';
+  else if (reqHpKw <= 11.2) btuText = '2 блока по 18 BTU (~11,2 кВт) или мульти-сплит на 3–4 комнаты';
+  else if (reqHpKw <= 13.2) btuText = 'Связка 24 + 18 BTU (~13,1 кВт) или мульти-сплит на 3–4 комнаты';
+  else if (reqHpKw <= 15.2) btuText = '2 блока по 24 BTU (~15,0 кВт) или система «Воздух–Вода»';
 
-  const seasonHeatKwh = Math.round(peakKw * 5040 * 0.51);
-  const seasonalScop = (backupFactor < 1.0) ? 3.2 : 2.95;
+  const seasonHeatKwh = Math.round(peakKw * c.hours * c.load);
+  const seasonalScop = (backupFactor < 1.0) ? (c.scopBase + 0.1) : (c.scopBase - 0.15);
   const hpElKwh = Math.round(seasonHeatKwh / seasonalScop);
   const elRub = Math.round(seasonHeatKwh * tariff);
   const hpRub = Math.round(hpElKwh * tariff);
   const saveRub = elRub - hpRub;
-  const ratio = (elRub / hpRub).toFixed(1).replace('.', ',');
+  const ratio = (elRub / Math.max(1, hpRub)).toFixed(1).replace('.', ',');
   const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
   document.getElementById('resPeak').textContent = '~ ' + peakKw.toFixed(1) + ' кВт';
+  document.getElementById('resPeakNote').textContent = `в час при ${c.t5} °C (СП 131.13330 ${c.name})`;
   document.getElementById('resSeasonHeat').textContent = fmt(seasonHeatKwh) + ' кВт·ч';
+  document.getElementById('resSeasonNote').textContent = `за отопительный сезон (${c.months})`;
   document.getElementById('resPower').textContent = reqHpKw.toFixed(1) + ' кВт';
   document.getElementById('resBackupNote').textContent = (backupFactor < 1.0) ? 'с учётом догрева 20% в пик. морозы' : 'без учёта догрева (100% нагрузка на ТН)';
-  document.getElementById('resModel').textContent = modelText;
+  const coolWarn = (c.t5 >= -18) ? `<br><span onclick="openCoolInfo()" style="font-size:11.5px;font-weight:600;color:#1b5e4c;text-decoration:underline;cursor:pointer;">Расчёт только на обогрев, без учёта летнего охлаждения (подробнее)</span>` : '';
+  document.getElementById('resModel').innerHTML = `${btuText} (${c.series})${coolWarn}`;
+  document.getElementById('resTariffTitle').textContent = `2. Сравнение затрат за отопительный сезон (сельский тариф — ${tariff.toFixed(2).replace('.', ',')} ₽/кВт·ч):`;
   document.getElementById('resElCost').textContent = fmt(elRub) + ' ₽';
   document.getElementById('resElKwh').textContent = 'потребит ' + fmt(seasonHeatKwh) + ' кВт·ч';
   document.getElementById('resHpCost').textContent = fmt(hpRub) + ' ₽';
@@ -1153,18 +1201,17 @@ function calcHP() {
   document.getElementById('resEl5y').textContent = fmt(elRub * 5) + ' ₽';
   document.getElementById('resHp5y').textContent = fmt(hpRub * 5) + ' ₽';
   document.getElementById('resSave5y').textContent = '+ ' + fmt(saveRub * 5) + ' ₽';
-
 }
 
-
 function sendCalcToForm() {
+  const city = document.getElementById('cCity').options[document.getElementById('cCity').selectedIndex].text.split(' (')[0];
   const area = document.getElementById('cArea').options[document.getElementById('cArea').selectedIndex].text;
   const insul = document.getElementById('cInsul').options[document.getElementById('cInsul').selectedIndex].text;
   const model = document.getElementById('resModel').textContent;
   const botDet = document.getElementById('botDet');
   const botForm = document.getElementById('bottomOrderForm');
   if (botDet) {
-    botDet.value = `${area}, утепление ${insul} (${model})`;
+    botDet.value = `${city}, ${area}, утепление ${insul} (${model})`;
   }
   if (botForm) {
     botForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
