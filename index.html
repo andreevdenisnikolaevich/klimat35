@@ -973,12 +973,22 @@ footer { background: #131d26; color: #8fa1b3; padding: 22px 0; font-size: 13px; 
         const resBox = document.getElementById('botFormResult');
         const origText = btn.textContent;
 
+        const uName = document.getElementById('botName').value.trim();
+        const uPhone = document.getElementById('botPhone').value.trim();
+        if (!uName || !uPhone) {
+          resBox.style.color = '#c0392b';
+          resBox.textContent = 'Пожалуйста, заполните имя и телефон.';
+          return;
+        }
+
         const params = new URLSearchParams({
-          name: document.getElementById('botName').value,
-          phone: document.getElementById('botPhone').value,
+          key: 'k35_ok',
+          name: uName,
+          phone: uPhone,
           service: document.getElementById('botServ').value,
-          comment: document.getElementById('botDet').value
+          comment: document.getElementById('botDet').value.trim()
         });
+
 
         btn.disabled = true;
         btn.textContent = 'Отправка...';
